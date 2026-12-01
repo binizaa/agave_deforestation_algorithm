@@ -54,7 +54,8 @@
     if (portada.classList.contains("saliendo")) return;
     portada.classList.add("saliendo");
     if (vista) document.querySelector(`#vistas [data-v="${vista}"]`)?.click();
-    const fin = () => { portada.hidden = true; window.SIEMBRA?.invalidar?.(); document.getElementById("buscar")?.focus({ preventScroll: true }); };
+    const fin = () => { portada.hidden = true; window.SIEMBRA?.invalidar?.(); document.getElementById("buscar")?.focus({ preventScroll: true });
+      document.dispatchEvent(new CustomEvent("portada-cerrada", { detail: vista || "mapa" })); };
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) fin(); else setTimeout(fin, 500);
     document.removeEventListener("keydown", teclas);
   }

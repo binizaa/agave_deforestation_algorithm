@@ -36,7 +36,8 @@
 
 html, body { height: 100%; }
 body { background: var(--bg); color: var(--fg); font-family: var(--f-ui); font-size: 14px; overflow: hidden; }
-.app { height: 100%; display: grid; grid-template-columns: minmax(320px, 408px) 1fr; }
+:root { --nav-h: 60px; }
+.app { height: calc(100% - var(--nav-h)); display: grid; grid-template-columns: minmax(320px, 408px) 1fr; }
 .ms { font-family: "Material Symbols Outlined"; font-weight: normal; font-style: normal; font-size: 20px; line-height: 1;
   letter-spacing: normal; text-transform: none; white-space: nowrap; direction: ltr; font-feature-settings: "liga";
   -webkit-font-smoothing: antialiased; display: inline-block; width: 1em; overflow: hidden; flex: none; }
@@ -278,22 +279,14 @@ details.ver-tabla summary { cursor: pointer; padding: 4px 0; }
 #parametros-aviso[hidden] { display: none; }
 
 /* Vistas del área grande */
-#vistas { position: absolute; top: 12px; left: 12px; right: 64px; z-index: 950; display: flex; gap: 8px; align-items: center; pointer-events: none; }
-#vistas > * { pointer-events: auto; }
-#vistas [role="radiogroup"] { display: flex; background: var(--panel); border-radius: 20px; box-shadow: var(--sombra); padding: 3px; gap: 2px; overflow-x: auto; scrollbar-width: none; }
-#vistas [role="radio"] { all: unset; display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 14px 0 10px; border-radius: 17px; font: 500 14px var(--f-ui); color: var(--fg); cursor: pointer; white-space: nowrap; }
-#vistas [role="radio"] .ms { font-size: 18px; color: var(--muted); }
-#vistas [role="radio"]:hover { background: var(--hover); }
-#vistas [role="radio"][aria-checked="true"] { background: var(--sel); color: var(--sel-ink); }
-#vistas [role="radio"][aria-checked="true"] .ms { color: var(--sel-ink); }
-#vistas [role="radio"]:focus-visible, .ico-chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.nav-links [role="radio"]:focus-visible, .ico-chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .ico-chip { all: unset; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--panel); box-shadow: var(--sombra); color: var(--muted); cursor: pointer; flex: none; }
 .ico-chip:hover { background: var(--hover); color: var(--fg); }
 body.vista-activa #modo, body.vista-activa .barra-inf { display: none; }
 body.sin-panel .app { grid-template-columns: 1fr; }
 body.sin-panel .panel { display: none; }
 #vista { position: absolute; inset: 0; z-index: 900; background: var(--bg); overflow-y: auto; }
-.vista-cont { box-sizing: border-box; max-width: 1400px; margin: 0 auto; padding: 72px 28px 40px; }
+.vista-cont { box-sizing: border-box; max-width: 1400px; margin: 0 auto; padding: 28px 28px 40px; }
 .cab-vista { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px 24px; flex-wrap: wrap; margin-bottom: 16px; }
 .cab-txt { min-width: 260px; flex: 1 1 360px; }
 .cab-vista h1 { font: 400 26px/32px var(--f-display); margin: 0; }
@@ -313,7 +306,6 @@ body.sin-panel .panel { display: none; }
 .rejilla-mos { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; margin-top: 16px; align-items: start; }
 @media (max-width: 1000px) { .rejilla-mos { grid-template-columns: 1fr; } }
 .leyenda-res.columnas { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px 16px; }
-body.vista-activa #vistas { left: 0; right: 0; top: 0; padding: 10px 12px; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
 .vista-cont .tabla-res th { white-space: normal; vertical-align: bottom; line-height: 1.3; }
 .kpis-4 { grid-template-columns: repeat(4, 1fr); margin-top: 0; }
 @media (max-width: 900px) { .kpis-4 { grid-template-columns: 1fr 1fr; } }
@@ -341,10 +333,9 @@ body.vista-activa #vistas { left: 0; right: 0; top: 0; padding: 10px 12px; backg
 .graf text { font-size: 12px; }
 @media (max-width: 760px) {
   body.vista-activa .panel { display: none; }
-  .vista-cont { padding: 64px 14px 32px; }
+  .vista-cont { padding: 20px 14px 32px; }
   .rejilla-2 { grid-template-columns: 1fr; }
   #ocultar-panel { display: none; }
-  #vistas { right: 12px; }
 }
 
 /* Vista Tecnologías */
@@ -400,7 +391,7 @@ body.vista-activa #vistas { left: 0; right: 0; top: 0; padding: 10px 12px; backg
 .ficha a.leaflet-popup-close-button { color: var(--muted); top: 6px; right: 6px; }
 
 /* Selector de vista sobre el mapa (chips al estilo Maps) */
-#modo { position: absolute; top: 60px; left: 12px; z-index: 600; display: flex; gap: 8px; }
+#modo { position: absolute; top: 12px; left: 12px; z-index: 600; display: flex; gap: 8px; }
 #modo button { all: unset; display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 14px 0 10px; border-radius: 16px;
   background: var(--panel); color: var(--fg); box-shadow: var(--sombra); font: 500 14px var(--f-ui); cursor: pointer; }
 #modo button .ms { font-size: 18px; color: var(--muted); }
@@ -427,6 +418,88 @@ body.vista-activa #vistas { left: 0; right: 0; top: 0; padding: 10px 12px; backg
   .leaflet-bottom.leaflet-right { bottom: 132px; }
 }
 @media (prefers-reduced-motion: reduce) { .panel, .accion .circ { transition: none; } }
+
+/* Barra de navegación superior: logo, vistas como enlaces con barra deslizante y botón de la guía */
+.navbar { position: relative; z-index: 1200; height: var(--nav-h); box-sizing: border-box; display: flex; align-items: center; gap: 14px;
+  padding: 0 max(16px, env(safe-area-inset-right, 0px)) 0 max(14px, env(safe-area-inset-left, 0px)); background: var(--panel);
+  box-shadow: 0 1px 0 var(--line), 0 4px 14px rgb(20 50 30 / .06); }
+.navbar .ico-chip { box-shadow: none; width: 36px; height: 36px; }
+.nav-marca { display: flex; align-items: center; gap: 10px; font: 700 16px/1 var(--f-display); color: var(--accent); white-space: nowrap; margin-right: 8px; }
+.nav-logo { width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; color: #fff;
+  background: linear-gradient(135deg, #6db55a, #2b6b3c); box-shadow: 0 3px 8px rgb(43 107 60 / .3); }
+.nav-logo .ms { font-size: 20px; }
+.nav-links { position: relative; display: flex; align-items: stretch; gap: 4px; height: 100%; margin-left: auto; overflow-x: auto; scrollbar-width: none; }
+.nav-links::-webkit-scrollbar { display: none; }
+.nav-links [role="radio"] { all: unset; display: inline-flex; align-items: center; gap: 6px; padding: 0 14px; font: 500 14px var(--f-ui); color: var(--muted);
+  cursor: pointer; white-space: nowrap; transition: color .2s; }
+.nav-links [role="radio"] .ms { font-size: 18px; transition: transform .25s ease; }
+.nav-links [role="radio"]:hover { color: var(--accent); }
+.nav-links [role="radio"]:hover .ms { transform: translateY(-2px); }
+.nav-links [role="radio"][aria-checked="true"] { color: var(--accent); }
+.nav-links [role="radio"]:focus-visible { outline-offset: -6px; border-radius: 10px; }
+.nav-barra { position: absolute; bottom: 0; left: 0; height: 3px; width: 0; border-radius: 3px 3px 0 0; background: var(--accent); pointer-events: none;
+  transition: transform .35s cubic-bezier(.3,1.3,.5,1), width .35s cubic-bezier(.3,1.3,.5,1); }
+.nav-cta { all: unset; display: inline-flex; align-items: center; gap: 6px; height: 38px; padding: 0 18px 0 14px; border-radius: 19px; cursor: pointer; flex: none;
+  background: var(--accent); color: var(--accent-on); font: 500 14px var(--f-display); box-shadow: 0 4px 12px rgb(43 107 60 / .25);
+  transition: transform .15s ease, box-shadow .15s ease, filter .15s; }
+.nav-cta:hover { transform: translateY(-1px); filter: brightness(1.08); box-shadow: 0 6px 16px rgb(43 107 60 / .3); }
+.nav-cta:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.nav-cta .ms { font-size: 19px; }
+.nav-cta.latido { animation: latido 2.2s ease-in-out 3; }
+@keyframes latido { 0%, 100% { box-shadow: 0 4px 12px rgb(43 107 60 / .25), 0 0 0 0 rgb(109 181 90 / .5); } 50% { box-shadow: 0 4px 12px rgb(43 107 60 / .25), 0 0 0 10px rgb(109 181 90 / 0); } }
+@media (max-width: 1100px) { .nav-nombre { display: none; } }
+@media (max-width: 760px) {
+  :root { --nav-h: 54px; }
+  .navbar { gap: 8px; }
+  .nav-marca { margin-right: 0; }
+  .nav-links [role="radio"] { padding: 0 10px; }
+  .nav-cta { padding: 0 11px; } .nav-cta > span:not(.ms) { display: none; }
+}
+
+/* Guía animada: foco que se desliza entre elementos y tarjeta con pasos */
+#guia { position: fixed; inset: 0; z-index: 2500; }
+#guia[hidden] { display: none; }
+.guia-bloqueo { position: absolute; inset: 0; }
+.guia-foco { position: absolute; border-radius: 14px; pointer-events: none; box-shadow: 0 0 0 9999px rgb(14 38 22 / .55);
+  transition: top .5s cubic-bezier(.4,1.2,.5,1), left .5s cubic-bezier(.4,1.2,.5,1), width .5s cubic-bezier(.4,1.2,.5,1), height .5s cubic-bezier(.4,1.2,.5,1), border-radius .5s; }
+.guia-foco::after { content: ""; position: absolute; inset: -6px; border-radius: inherit; border: 2px solid #9fd27a; animation: pulso 1.6s ease-out infinite; }
+.guia-foco.centro::after { display: none; }
+@keyframes pulso { from { opacity: .9; transform: scale(.97); } to { opacity: 0; transform: scale(1.08); } }
+.guia-tarjeta { position: absolute; width: min(340px, calc(100vw - 32px)); box-sizing: border-box; background: var(--panel); color: var(--fg); border-radius: 18px;
+  padding: 18px 18px 14px; box-shadow: 0 18px 40px rgb(0 0 0 / .25); transition: top .5s cubic-bezier(.4,1.2,.5,1), left .5s cubic-bezier(.4,1.2,.5,1); }
+.guia-cont.entra { animation: entra .45s cubic-bezier(.2,.9,.3,1.15) both; }
+@keyframes entra { from { opacity: 0; transform: translateY(10px) scale(.97); } to { opacity: 1; transform: none; } }
+.guia-ico { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); margin-bottom: 10px;
+  animation: brinco .6s cubic-bezier(.3,1.6,.5,1) .1s both; }
+.guia-ico .ms { font-size: 24px; }
+@keyframes brinco { from { transform: scale(.3) rotate(-20deg); opacity: 0; } to { transform: none; opacity: 1; } }
+.guia-tarjeta h2 { margin: 0 0 6px; font: 500 18px/24px var(--f-display); }
+.guia-tarjeta p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
+.guia-plantas { display: flex; justify-content: center; align-items: flex-end; gap: 6px; height: 64px; margin: 2px 0 12px; }
+.guia-plantas span { width: 44px; height: 55px; background: var(--c); -webkit-mask: var(--m) center / contain no-repeat; mask: var(--m) center / contain no-repeat;
+  transform-origin: 50% 100%; animation: mecer 2.4s ease-in-out infinite, brota .6s cubic-bezier(.3,1.5,.5,1) both; animation-delay: var(--d), var(--d0); }
+@keyframes mecer { 0%, 100% { rotate: -4deg; } 50% { rotate: 4deg; } }
+@keyframes brota { from { transform: scale(0); } to { transform: scale(1); } }
+.guia-zoom { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 14px; color: var(--muted); font-size: 13px; }
+.guia-zoom button { all: unset; width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; cursor: pointer; background: var(--accent-soft); color: var(--accent);
+  transition: transform .15s ease, background .15s; }
+.guia-zoom button:hover { background: var(--accent); color: var(--accent-on); }
+.guia-zoom button:active { transform: scale(.9); }
+.guia-zoom button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.guia-zoom .ms { font-size: 24px; }
+.guia-pie { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 16px; }
+.guia-puntos { display: flex; gap: 5px; }
+.guia-puntos i { width: 6px; height: 6px; border-radius: 3px; background: var(--line-2); transition: width .3s, background .3s; }
+.guia-puntos i.si { width: 18px; background: var(--accent); }
+.guia-btns { display: flex; gap: 6px; }
+.guia-btns button { all: unset; height: 34px; padding: 0 14px; border-radius: 17px; font: 500 13px var(--f-ui); cursor: pointer; color: var(--accent); }
+.guia-btns button:hover { background: var(--hover); }
+.guia-btns .sig { background: var(--accent); color: var(--accent-on); }
+.guia-btns .sig:hover { background: var(--accent); filter: brightness(1.1); }
+.guia-btns button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.guia-saltar { all: unset; position: absolute; top: 10px; right: 10px; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; color: var(--muted); cursor: pointer; }
+.guia-saltar:hover { background: var(--hover); }
+@media (prefers-reduced-motion: reduce) { .guia-foco, .guia-tarjeta, .nav-barra { transition: none; } .guia-foco::after, .guia-cont.entra, .guia-ico, .guia-plantas span, .nav-cta.latido { animation: none; } }
 
 /* Portada: escena plana (cielo, nubes, colinas) con las siluetas de las especies del plan; se cierra con «Entrar». */
 #portada { position: fixed; inset: 0; z-index: 3000; overflow: hidden; color-scheme: light;
@@ -459,6 +532,19 @@ body.vista-activa #vistas { left: 0; right: 0; top: 0; padding: 10px 12px; backg
 @media (prefers-reduced-motion: reduce) { #portada, #portada .planta, #portada .nube { animation: none; transition: none; } }
 </style>
 
+<header id="vistas" class="navbar" aria-label="Navegación">
+  <button class="ico-chip" id="ocultar-panel" type="button" aria-label="Ocultar el panel" title="Ocultar el panel"><span class="ms">left_panel_close</span></button>
+  <div class="nav-marca"><span class="nav-logo" aria-hidden="true"><span class="ms">eco</span></span><span class="nav-nombre">Mapa de siembra</span></div>
+  <nav class="nav-links" role="radiogroup" aria-label="Qué mostrar">
+    <button type="button" role="radio" data-v="mapa" aria-checked="true"><span class="ms">map</span>Mapa</button>
+    <button type="button" role="radio" data-v="com" aria-checked="false"><span class="ms">shopping_cart</span>Compra</button>
+    <button type="button" role="radio" data-v="mos" aria-checked="false"><span class="ms">hexagon</span>Mosaico</button>
+    <button type="button" role="radio" data-v="cmp" aria-checked="false"><span class="ms">compare_arrows</span>Comparación</button>
+    <button type="button" role="radio" data-v="tec" aria-checked="false"><span class="ms">memory</span>Tecnologías</button>
+    <span class="nav-barra" aria-hidden="true"></span>
+  </nav>
+  <button type="button" class="nav-cta" id="guia-btn"><span class="ms">explore</span><span>Guía</span></button>
+</header>
 </head>
 <body>
 <div class="app">
@@ -597,16 +683,6 @@ body.vista-activa #vistas { left: 0; right: 0; top: 0; padding: 10px 12px; backg
   <main class="mapa-wrap">
     <div id="mapa" aria-label="Mapa de los polígonos de siembra"></div>
     <!-- Vistas del área grande: el mapa o los resultados del modelo (resultados.js) -->
-    <nav id="vistas" aria-label="Vista">
-      <button class="ico-chip" id="ocultar-panel" type="button" aria-label="Ocultar el panel" title="Ocultar el panel"><span class="ms">left_panel_close</span></button>
-      <div role="radiogroup" aria-label="Qué mostrar">
-        <button type="button" role="radio" data-v="mapa" aria-checked="true"><span class="ms">map</span>Mapa</button>
-        <button type="button" role="radio" data-v="com" aria-checked="false"><span class="ms">shopping_cart</span>Compra</button>
-        <button type="button" role="radio" data-v="mos" aria-checked="false"><span class="ms">hexagon</span>Mosaico</button>
-        <button type="button" role="radio" data-v="cmp" aria-checked="false"><span class="ms">compare_arrows</span>Comparación</button>
-        <button type="button" role="radio" data-v="tec" aria-checked="false"><span class="ms">memory</span>Tecnologías</button>
-      </div>
-    </nav>
     <div id="vista" hidden>
       <section id="vista-com" class="vista-cont" aria-label="Plan de compra" hidden></section>
       <section id="vista-mos" class="vista-cont" aria-label="Plantilla de siembra" hidden></section>
@@ -2238,6 +2314,141 @@ window.IMAGENES_INLINE = {"cant": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgA
 
 </script>
 <script>
+// Barra deslizante del navbar y guía animada (foco que se mueve entre elementos + tarjeta con pasos).
+(() => {
+  const $ = (s) => document.querySelector(s);
+  const leer = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } };
+  const guardar = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+
+  // ---------- Barra verde bajo la vista activa ----------
+  const links = $(".nav-links"), barra = $(".nav-barra");
+  function moverBarra() {
+    const b = links.querySelector('[aria-checked="true"]'); if (!b) return;
+    barra.style.width = b.offsetWidth - 20 + "px";
+    barra.style.transform = `translateX(${b.offsetLeft + 10}px)`;
+  }
+  new MutationObserver(moverBarra).observe(links, { subtree: true, attributes: true, attributeFilter: ["aria-checked"] });
+  addEventListener("resize", moverBarra);
+  document.fonts?.ready.then(moverBarra);
+  moverBarra();
+
+  // ---------- Guía ----------
+  const IMG = window.IMAGENES_INLINE || {};
+  const vista = (v) => $(`#vistas [data-v="${v}"]`)?.click();
+  const pestana = (id) => $(`#${id}`)?.click();
+  // [selector o null (centro), ícono, título, texto, preparar()]
+  const PASOS = [
+    [null, "waving_hand", "¡Bienvenido!", "En un minuto te muestro cómo moverte por la plataforma. Puedes salir cuando quieras con Esc.", () => vista("mapa")],
+    [".nav-links", "dashboard", "Elige qué ver", "Desde aquí cambias entre el mapa, el plan de compra, el mosaico de siembra, la comparación de métodos y las tecnologías."],
+    ["#mapa", "map", "El mapa", "Cada punto es una planta en su lugar real. Pruébalo: acércate o aléjate con estos botones (o con la rueda del mouse) y toca una planta para ver su ficha.", null, "zoom"],
+    ["#modo", "hexagon", "Plantas o polígonos", "Dibuja cada planta con su silueta o como hexágonos de color pegados, para ver el acomodo de un vistazo."],
+    [".busqueda .caja", "search", "Busca", "Escribe un número de polígono o el nombre de una especie para ir directo a ella."],
+    [".acciones", "zoom_in", "Acércate o aléjate", "«Detalle 80 m» te lleva a ver planta por planta; «Todo el predio» muestra los 31 polígonos."],
+    [".tabs", "tune", "Filtros", "Prende o apaga especies, elige un polígono, cambia el fondo del mapa o registra reportes de campo.", () => pestana("tab-esp")],
+    ['#vistas [data-v="com"]', "shopping_cart", "Plan de compra", "Cuántas plantas de cada especie comprar en cada polígono y cuánto cuesta, por escenario de presupuesto."],
+    ['#vistas [data-v="mos"]', "grid_view", "Mosaico", "La plantilla de 14 × 47 que acomoda las especies para que compitan lo menos posible entre vecinas."],
+    ['#vistas [data-v="cmp"]', "compare_arrows", "Comparación", "Qué se gana y qué se pierde con cada método de plantación."],
+    ["#tab-mod", "play_circle", "Corre el modelo", "Cambia presupuestos o iteraciones y vuelve a calcular todo. Solo aparece con el servidor local.", () => pestana("tab-mod")],
+    ["#guia-btn", "explore", "¡Listo!", "Vuelve a esta guía cuando quieras desde aquí. ¡A sembrar!", () => pestana("tab-esp")],
+  ];
+
+  const raiz = document.createElement("div");
+  raiz.id = "guia"; raiz.hidden = true;
+  raiz.setAttribute("role", "dialog"); raiz.setAttribute("aria-modal", "true"); raiz.setAttribute("aria-labelledby", "guia-titulo");
+  raiz.innerHTML = `<div class="guia-bloqueo"></div><div class="guia-foco"></div>
+    <div class="guia-tarjeta"><button class="guia-saltar" type="button" aria-label="Cerrar la guía"><span class="ms">close</span></button><div class="guia-cont"></div></div>`;
+  document.body.appendChild(raiz);
+  const foco = raiz.querySelector(".guia-foco"), tarjeta = raiz.querySelector(".guia-tarjeta"), cont = raiz.querySelector(".guia-cont");
+
+  const visible = (el) => { if (!el) return false; const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0 && r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth; };
+  let pasos = [], i = 0;
+
+  function plantas() {
+    const lista = ["salm", "cant", "pros", "lech", "yucc"].filter((id) => IMG[id]);
+    const verdes = ["#5fb35a", "#3f9e6e", "#2f7a4b", "#8fcf5a", "#3f9e6e"];
+    return `<div class="guia-plantas" aria-hidden="true">${lista.map((id, k) =>
+      `<span style="--m:url('${IMG[id]}'); --c:${verdes[k]}; --d:${-k * 0.4}s; --d0:${0.1 + k * 0.08}s"></span>`).join("")}</div>`;
+  }
+
+  function colocar() {
+    const [sel] = pasos[i], el = sel && $(sel);
+    const W = tarjeta.offsetWidth, H = tarjeta.offsetHeight, m = 16;
+    if (!el) {
+      foco.classList.add("centro");
+      Object.assign(foco.style, { top: innerHeight / 2 + "px", left: innerWidth / 2 + "px", width: "0px", height: "0px" });
+      Object.assign(tarjeta.style, { top: (innerHeight - H) / 2 + "px", left: (innerWidth - W) / 2 + "px" });
+      return;
+    }
+    foco.classList.remove("centro");
+    const r = el.getBoundingClientRect(), p = 6;
+    const t = Math.max(4, r.top - p), l = Math.max(4, r.left - p);
+    const w = Math.min(innerWidth - 8, r.right + p) - l, h = Math.min(innerHeight - 8, r.bottom + p) - t;
+    Object.assign(foco.style, { top: t + "px", left: l + "px", width: w + "px", height: h + "px", borderRadius: Math.min(16, h / 2) + "px" });
+    let top, left;
+    if (t + h + 14 + H < innerHeight - m) { top = t + h + 14; left = l + w / 2 - W / 2; }           // abajo
+    else if (t - 14 - H > m) { top = t - 14 - H; left = l + w / 2 - W / 2; }                       // arriba
+    else if (l + w + 14 + W < innerWidth - m) { left = l + w + 14; top = t + h / 2 - H / 2; }      // derecha
+    else if (l - 14 - W > m) { left = l - 14 - W; top = t + h / 2 - H / 2; }                       // izquierda
+    else { top = innerHeight - H - m; left = (innerWidth - W) / 2; }                               // encima, abajo al centro
+    tarjeta.style.left = Math.max(m, Math.min(innerWidth - W - m, left)) + "px";
+    tarjeta.style.top = Math.max(m, Math.min(innerHeight - H - m, top)) + "px";
+  }
+
+  function mostrar(n) {
+    i = n;
+    const [, ico, titulo, texto, prep, extra] = pasos[i];
+    prep?.();
+    const ultimo = i === pasos.length - 1;
+    cont.innerHTML = `${i === 0 ? plantas() : `<div class="guia-ico"><span class="ms">${ico}</span></div>`}
+      <h2 id="guia-titulo">${titulo}</h2><p>${texto}</p>${extra === "zoom" ? `<div class="guia-zoom">
+        <button type="button" data-z="out" aria-label="Alejar el mapa"><span class="ms">remove</span></button>
+        <span>Zoom</span>
+        <button type="button" data-z="in" aria-label="Acercar el mapa"><span class="ms">add</span></button></div>` : ""}
+      <div class="guia-pie"><div class="guia-puntos" aria-label="Paso ${i + 1} de ${pasos.length}">${pasos.map((_, k) => `<i class="${k === i ? "si" : ""}"></i>`).join("")}</div>
+        <div class="guia-btns">${i ? '<button type="button" class="ant">Anterior</button>' : '<button type="button" class="ant">Saltar</button>'}
+          <button type="button" class="sig">${ultimo ? "Terminar" : i ? "Siguiente" : "Empezar"}</button></div></div>`;
+    cont.classList.remove("entra"); void cont.offsetWidth; cont.classList.add("entra");
+    requestAnimationFrame(() => { colocar(); cont.querySelector(".sig").focus({ preventScroll: true }); });
+  }
+
+  function abrir() {
+    vista("mapa");
+    document.body.classList.remove("panel-abierto");
+    pasos = PASOS.filter(([sel], k) => k === 0 || visible($(sel)));
+    raiz.hidden = false;
+    $("#guia-btn").classList.remove("latido");
+    mostrar(0);
+    addEventListener("keydown", teclas); addEventListener("resize", colocar);
+  }
+  function cerrar() {
+    raiz.hidden = true; guardar("guia-vista", true);
+    removeEventListener("keydown", teclas); removeEventListener("resize", colocar);
+    $("#guia-btn").focus({ preventScroll: true });
+  }
+  function teclas(e) {
+    if (e.key === "Escape") cerrar();
+    else if (e.key === "ArrowRight") i < pasos.length - 1 ? mostrar(i + 1) : cerrar();
+    else if (e.key === "ArrowLeft" && i > 0) mostrar(i - 1);
+  }
+  raiz.addEventListener("click", (e) => {
+    const z = e.target.closest("[data-z]");
+    if (z) { document.querySelector(z.dataset.z === "in" ? ".leaflet-control-zoom-in" : ".leaflet-control-zoom-out")?.click(); return; }
+    if (e.target.closest(".guia-saltar")) cerrar();
+    else if (e.target.closest(".sig")) i < pasos.length - 1 ? mostrar(i + 1) : cerrar();
+    else if (e.target.closest(".ant")) i > 0 ? mostrar(i - 1) : cerrar();
+  });
+  $("#guia-btn").addEventListener("click", abrir);
+
+  // Primera visita: la guía arranca sola al entrar al mapa desde la portada; si no, el botón late para invitar.
+  document.addEventListener("portada-cerrada", (e) => {
+    if (leer("guia-vista", false)) return;
+    if (e.detail === "mapa") setTimeout(abrir, 350); else $("#guia-btn").classList.add("latido");
+  });
+  window.SIEMBRA_GUIA = abrir;
+})();
+
+</script>
+<script>
 // Portada: coloca las siluetas de las especies sobre las colinas y se cierra con «Entrar al mapa» (o Esc / Enter).
 (() => {
   const portada = document.getElementById("portada");
@@ -2294,7 +2505,8 @@ window.IMAGENES_INLINE = {"cant": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgA
     if (portada.classList.contains("saliendo")) return;
     portada.classList.add("saliendo");
     if (vista) document.querySelector(`#vistas [data-v="${vista}"]`)?.click();
-    const fin = () => { portada.hidden = true; window.SIEMBRA?.invalidar?.(); document.getElementById("buscar")?.focus({ preventScroll: true }); };
+    const fin = () => { portada.hidden = true; window.SIEMBRA?.invalidar?.(); document.getElementById("buscar")?.focus({ preventScroll: true });
+      document.dispatchEvent(new CustomEvent("portada-cerrada", { detail: vista || "mapa" })); };
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) fin(); else setTimeout(fin, 500);
     document.removeEventListener("keydown", teclas);
   }

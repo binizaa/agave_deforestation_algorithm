@@ -46,6 +46,7 @@ web/
   src/resultados.js     vistas Compra, Mosaico y Comparación (área grande) y formulario de parámetros
   src/portada.js        pantalla de bienvenida (escena con las siluetas de las especies)
   src/tecnologias.js    vista Tecnologías (logos de Simple Icons, CC0)
+  src/guia.js           barra del navbar y guía animada (botón «Guía»)
   data/modelo/          resultados de la última corrida del notebook (los llena servidor.py)
   src/leaflet.css       estilos de Leaflet 1.9.4
   data/shapefile/       MapaCONAFOR.* y mapa_siembra.gpkg (datos de plantas)
