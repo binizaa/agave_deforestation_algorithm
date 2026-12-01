@@ -10,8 +10,8 @@
 /* Layout: panel lateral al estilo Google Maps (blanco, buscador en píldora, acciones circulares, pestañas) y mapa a sangre; en teléfono el panel es una hoja inferior. */
 :root {
   --bg: #ffffff; --panel: #ffffff; --fg: #1f1f1f; --muted: #5e5e5e; --line: #e8eaed; --line-2: #dadce0;
-  --hover: #f1f3f4; --accent: #0b57d0; --accent-on: #ffffff; --accent-soft: #d3e3fd; --accent-ink: #041e49;
-  --sel: #c2e7ff; --sel-ink: #001d35; --suelo: #c8b796; --warn: #b3261e; --sim: #8c4a00; --sim-bg: #ffe2c2;
+  --hover: #f2f6f1; --accent: #2b6b3c; --accent-on: #ffffff; --accent-soft: #dcefd6; --accent-ink: #12351d;
+  --sel: #d4ecc9; --sel-ink: #12351d; --suelo: #c8b796; --warn: #b3261e; --sim: #8c4a00; --sim-bg: #ffe2c2;
   --sombra: 0 2px 4px rgb(0 0 0 / .2), 0 -1px 0 rgb(0 0 0 / .02);
   --f-display: "Google Sans", Roboto, Arial, sans-serif;
   --f-ui: "Google Sans Text", "Google Sans", Roboto, Arial, sans-serif;
@@ -19,13 +19,13 @@
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
   --bg: #1f1f1f; --panel: #202124; --fg: #e8eaed; --muted: #9aa0a6; --line: #3c4043; --line-2: #5f6368;
-  --hover: #2d2e31; --accent: #8ab4f8; --accent-on: #062e6f; --accent-soft: #1f3760; --accent-ink: #d3e3fd;
-  --sel: #004a77; --sel-ink: #c2e7ff; --suelo: #3b342a; --warn: #f2b8b5; --sim: #ffb870; --sim-bg: #4a2800;
+  --hover: #2d2e31; --accent: #9fd27a; --accent-on: #12351d; --accent-soft: #24432b; --accent-ink: #d6efc8;
+  --sel: #2f5a37; --sel-ink: #d6efc8; --suelo: #3b342a; --warn: #f2b8b5; --sim: #ffb870; --sim-bg: #4a2800;
   --sombra: 0 2px 6px rgb(0 0 0 / .5); color-scheme: dark; } }
 :root[data-theme="dark"] {
   --bg: #1f1f1f; --panel: #202124; --fg: #e8eaed; --muted: #9aa0a6; --line: #3c4043; --line-2: #5f6368;
-  --hover: #2d2e31; --accent: #8ab4f8; --accent-on: #062e6f; --accent-soft: #1f3760; --accent-ink: #d3e3fd;
-  --sel: #004a77; --sel-ink: #c2e7ff; --suelo: #3b342a; --warn: #f2b8b5; --sim: #ffb870; --sim-bg: #4a2800;
+  --hover: #2d2e31; --accent: #9fd27a; --accent-on: #12351d; --accent-soft: #24432b; --accent-ink: #d6efc8;
+  --sel: #2f5a37; --sel-ink: #d6efc8; --suelo: #3b342a; --warn: #f2b8b5; --sim: #ffb870; --sim-bg: #4a2800;
   --sombra: 0 2px 6px rgb(0 0 0 / .5); color-scheme: dark; }
 
 html, body { height: 100%; }
@@ -404,6 +404,36 @@ body.vista-activa #vistas { left: 0; right: 0; top: 0; padding: 10px 12px; backg
   .leaflet-bottom.leaflet-right { bottom: 132px; }
 }
 @media (prefers-reduced-motion: reduce) { .panel, .accion .circ { transition: none; } }
+
+/* Portada: escena plana (cielo, nubes, colinas) con las siluetas de las especies del plan; se cierra con «Entrar». */
+#portada { position: fixed; inset: 0; z-index: 3000; overflow: hidden; color-scheme: light;
+  background: linear-gradient(#d4ecf7 0%, #eaf5fb 40%, #ffffff 75%); font-family: var(--f-ui);
+  transition: opacity .5s ease, transform .5s ease; }
+#portada.saliendo { opacity: 0; transform: scale(1.03); pointer-events: none; }
+#portada .texto { position: absolute; z-index: 10; top: clamp(72px, 12vh, 130px); left: 50%; transform: translateX(-50%);
+  width: min(92vw, 860px); text-align: center; }
+#portada h1 { margin: 0; font: 700 clamp(34px, 6.2vw, 76px)/1.04 var(--f-display); color: #2b6b3c; letter-spacing: -.02em; text-wrap: balance; }
+#portada .sub { margin: 18px 0 10px; font: 500 clamp(18px, 2.3vw, 28px)/1.25 var(--f-display); color: #3c9a4c; }
+#portada .desc { margin: 0 auto; max-width: 60ch; font-size: clamp(14px, 1.3vw, 16px); line-height: 1.55; color: #55665b; text-wrap: pretty; }
+#portada .cta { display: flex; gap: 12px; justify-content: center; margin-top: 26px; flex-wrap: wrap; }
+#portada .cta button { display: inline-flex; align-items: center; gap: 8px; border: 0; border-radius: 999px; cursor: pointer;
+  padding: 13px 26px; font: 500 16px/1 var(--f-display); transition: transform .15s ease, box-shadow .15s ease, background .15s; }
+#portada .cta .prim { background: #2b6b3c; color: #fff; box-shadow: 0 6px 18px rgb(43 107 60 / .28); }
+#portada .cta .prim:hover { background: #225631; transform: translateY(-1px); }
+#portada .cta .sec { background: #fff; color: #2b6b3c; box-shadow: inset 0 0 0 1.5px #2b6b3c; }
+#portada .cta .sec:hover { background: #f2f6f1; }
+#portada .cta button:focus-visible { outline: 3px solid #8fcf5a; outline-offset: 3px; }
+#portada .escena { position: absolute; left: 0; right: 0; bottom: 0; height: 46vh; }
+#portada .escena svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+#portada .planta { position: absolute; height: calc(var(--h) * min(1vh, 1.25vw)); aspect-ratio: 1080 / 1350; background: var(--c);
+  -webkit-mask: var(--m) center / 100% 100% no-repeat; mask: var(--m) center / 100% 100% no-repeat;
+  bottom: calc(var(--b) - var(--p) * var(--h) * min(1vh, 1.25vw)); transform: translateX(-50%); transform-origin: 50% 100%;
+  animation: brotar .7s cubic-bezier(.2,.9,.3,1.2) both; animation-delay: var(--d); }
+#portada .nube { position: absolute; z-index: 0; fill: #fff; opacity: .95; animation: nube linear infinite; }
+@keyframes brotar { from { transform: translateX(-50%) scale(.2); opacity: 0; } to { transform: translateX(-50%) scale(1); opacity: 1; } }
+@keyframes nube { from { transform: translateX(-30vw); } to { transform: translateX(130vw); } }
+@media (max-width: 640px) { #portada .escena { height: 40vh; } }
+@media (prefers-reduced-motion: reduce) { #portada, #portada .planta, #portada .nube { animation: none; transition: none; } }
 </style>
 
 <div class="app">
@@ -564,6 +594,25 @@ body.vista-activa #vistas { left: 0; right: 0; top: 0; padding: 10px 12px; backg
   </main>
 </div>
 
+
+<section id="portada" role="dialog" aria-modal="true" aria-labelledby="portada-titulo">
+  <div class="texto">
+    <h1 id="portada-titulo">Restaurar el semidesierto, planta por planta</h1>
+    <p class="sub">Qué comprar, cuánto y dónde sembrar cada especie</p>
+    <p class="desc">Agaves, nopales, mezquite y yuca acomodados en los 31 polígonos del predio para cumplir la meta del plan al menor costo y con la menor competencia entre vecinas.</p>
+    <div class="cta">
+      <button type="button" class="prim" id="portada-entrar">Entrar al mapa <span class="ms" aria-hidden="true">arrow_forward</span></button>
+      <button type="button" class="sec" id="portada-compra">Ver el plan de compra</button>
+    </div>
+  </div>
+  <div class="escena" id="portada-escena" aria-hidden="true">
+    <svg viewBox="0 0 1440 400" preserveAspectRatio="none" style="z-index:1"><path id="colina-atras" fill="#c9e6a6" d="M0,170 C240,90 480,110 720,160 C960,210 1200,110 1440,135 L1440,400 L0,400 Z"/></svg>
+    <svg viewBox="0 0 1440 400" preserveAspectRatio="none" style="z-index:3"><path id="colina-media" fill="#a0d27c" d="M0,245 C300,175 560,195 800,248 C1040,300 1260,215 1440,225 L1440,400 L0,400 Z"/>
+      <ellipse cx="610" cy="282" rx="150" ry="18" fill="#b4e5f0" stroke="#8fd3e3" stroke-width="4"/></svg>
+    <svg viewBox="0 0 1440 400" preserveAspectRatio="none" style="z-index:5"><path id="colina-frente" fill="#6db55a" d="M0,335 C360,292 720,302 1080,332 C1260,346 1380,322 1440,316 L1440,400 L0,400 Z"/></svg>
+  </div>
+</section>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
 /*DATA*/
@@ -573,4 +622,7 @@ body.vista-activa #vistas { left: 0; right: 0; top: 0; padding: 10px 12px; backg
 </script>
 <script>
 /*RESULTADOS*/
+</script>
+<script>
+/*PORTADA*/
 </script>

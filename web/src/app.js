@@ -163,7 +163,36 @@
     st.porPol = new Map();
     for (const p of POLIS) st.porPol.set(p.p, new Uint32Array(ESPECIES.length));
     for (let k = 0; k < n; k++) { const m = st.porPol.get(st.pol[k]); if (m) m[st.esp[k]]++; }
+    st.malla = mallaPorPoligono(st);
     P = st;
+  }
+
+  // Malla tresbolillo de cada polígono: distancia entre vecinas y dirección de una vecina (en UTM).
+  // La orientación cambia de un polígono a otro; con ella cada hexágono de «Por polígonos» es la celda
+  // de Voronoi de su planta y los hexágonos quedan pegados.
+  function mallaPorPoligono(st) {
+    const { gx0, gy0, gw, gh, inicio, orden } = st.idx, malla = new Map(), muestras = new Map();
+    for (let k = 0; k < st.n; k += 7) { const l = muestras.get(st.pol[k]) || []; if (l.length < 25) { l.push(k); muestras.set(st.pol[k], l); } }
+    for (const [pol, ks] of muestras) {
+      const dist = [], angs = [];
+      for (const k of ks) {
+        const E = st.E[k], N = st.N[k]; let mejor = Infinity, dx = 0, dy = 0;
+        const cx = Math.floor(E / CELDA) - gx0, cy = Math.floor(N / CELDA) - gy0;
+        for (let y = Math.max(0, cy - 1); y <= Math.min(gh - 1, cy + 1); y++) for (let x = Math.max(0, cx - 1); x <= Math.min(gw - 1, cx + 1); x++) {
+          const c = y * gw + x;
+          for (let q = inicio[c]; q < inicio[c + 1]; q++) {
+            const j = orden[q]; if (j === k || st.pol[j] !== pol) continue;
+            const ex = st.E[j] - E, ny = st.N[j] - N, d2 = ex * ex + ny * ny;
+            if (d2 > 0.25 && d2 < mejor) { mejor = d2; dx = ex; dy = ny; }
+          }
+        }
+        if (mejor < Infinity) { dist.push(Math.sqrt(mejor)); angs.push(((Math.atan2(dy, dx) % (Math.PI / 3)) + Math.PI / 3) % (Math.PI / 3)); }
+      }
+      if (!dist.length) continue;
+      const med = (v) => v.slice().sort((a, b) => a - b)[v.length >> 1];
+      malla.set(pol, { a: med(dist), ang: med(angs) });
+    }
+    return malla;
   }
 
   function generarSimulada() {
@@ -273,6 +302,17 @@
     return 40075016.686 * Math.cos(map.getCenter().lat * Math.PI / 180) / (256 * Math.pow(2, z));
   }
 
+  // Hexágono de Voronoi de una malla triangular cuya vecina está en (vx, vy) píxeles: vértices a ±30° de las vecinas, a |v|/√3.
+  function hexagonoMalla(ctx, x, y, vx, vy) {
+    const k = 1.02 / Math.sqrt(3); // 2 % de más para que el suavizado no deje rendijas
+    for (let i = 0; i < 6; i++) {
+      const t = Math.PI / 6 + i * Math.PI / 3, c = Math.cos(t), s = Math.sin(t);
+      const px = x + k * (vx * c - vy * s), py = y + k * (vx * s + vy * c);
+      i ? ctx.lineTo(px, py) : ctx.moveTo(px, py);
+    }
+    ctx.closePath();
+  }
+
   function hexagono(ctx, x, y, r) {
     ctx.moveTo(x, y - r);
     ctx.lineTo(x + r * 0.866, y - r * 0.5); ctx.lineTo(x + r * 0.866, y + r * 0.5);
@@ -310,6 +350,19 @@
       const n0 = Math.min(a[1], b[1], c[1], d[1]) - margen, n1 = Math.max(a[1], b[1], c[1], d[1]) + margen;
 
       const modo = r < 1.6 ? "pixel" : (simbolo === "pol" || r < 3.5) ? "hex" : "img";
+      const pegados = simbolo === "pol" && modo === "hex" && P.malla && P.malla.size;
+      const vecina = new Map(); // polígono → vector a una vecina, en píxeles de esta tesela
+      const vectorVecina = (k) => {
+        const pol = P.pol[k]; let v = vecina.get(pol);
+        if (!v) {
+          const m = P.malla.get(pol); if (!m) return null;
+          const p0 = map.project([P.lat[k], P.lng[k]], z);
+          const [la, lo] = utmALatLng(P.E[k] + m.a * Math.cos(m.ang), P.N[k] + m.a * Math.sin(m.ang));
+          const p1 = map.project([la, lo], z);
+          v = [p1.x - p0.x, p1.y - p0.y]; vecina.set(pol, v);
+        }
+        return v;
+      };
       if (modo === "pixel") r = Math.max(0.7, r);
       const sel = seleccion;
       const cambiadas = [];
@@ -333,7 +386,7 @@
               muestra.especie = s; muestra.atenuado = atenuado;
             }
           }
-        } else grupos[s].push(x, y, atenuado ? 1 : 0);
+        } else grupos[s].push(x, y, atenuado ? 1 : 0, k);
         if (P.cam[k]) cambiadas.push(x, y);
       });
 
@@ -359,16 +412,19 @@
           ctx.fillStyle = ESPECIES[s].color;
           if (modo === "pixel") {
             const w = r * 2;
-            for (let q = 0; q < g.length; q += 3) if (g[q + 2] === atenuado) ctx.fillRect(g[q] - r, g[q + 1] - r, w, w);
+            for (let q = 0; q < g.length; q += 4) if (g[q + 2] === atenuado) ctx.fillRect(g[q] - r, g[q + 1] - r, w, w);
           } else if (modo === "img" && im && im.complete && im.naturalWidth) {
             // la imagen ocupa ~3.9 m en su lado mayor, conservando proporciones
             const lado = r * 2.6, esc = lado / Math.max(im.naturalWidth, im.naturalHeight);
             const w = im.naturalWidth * esc, h = im.naturalHeight * esc;
-            for (let q = 0; q < g.length; q += 3) if (g[q + 2] === atenuado) ctx.drawImage(im, g[q] - w / 2, g[q + 1] - h / 2, w, h);
+            for (let q = 0; q < g.length; q += 4) if (g[q + 2] === atenuado) ctx.drawImage(im, g[q] - w / 2, g[q + 1] - h / 2, w, h);
           } else {
             ctx.beginPath();
             const rh = modo === "img" ? r * 0.45 : r; // en vista de imágenes, los huecos se marcan pequeños
-            for (let q = 0; q < g.length; q += 3) if (g[q + 2] === atenuado) hexagono(ctx, g[q], g[q + 1], rh);
+            for (let q = 0; q < g.length; q += 4) if (g[q + 2] === atenuado) {
+              const v = pegados && vectorVecina(g[q + 3]);
+              if (v) hexagonoMalla(ctx, g[q], g[q + 1], v[0], v[1]); else hexagono(ctx, g[q], g[q + 1], rh);
+            }
             ctx.fill();
             if (r > 5) { ctx.strokeStyle = "rgba(20,14,8,.35)"; ctx.lineWidth = 0.8; ctx.stroke(); }
           }

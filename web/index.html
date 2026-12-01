@@ -16,8 +16,8 @@
 /* Layout: panel lateral al estilo Google Maps (blanco, buscador en píldora, acciones circulares, pestañas) y mapa a sangre; en teléfono el panel es una hoja inferior. */
 :root {
   --bg: #ffffff; --panel: #ffffff; --fg: #1f1f1f; --muted: #5e5e5e; --line: #e8eaed; --line-2: #dadce0;
-  --hover: #f1f3f4; --accent: #0b57d0; --accent-on: #ffffff; --accent-soft: #d3e3fd; --accent-ink: #041e49;
-  --sel: #c2e7ff; --sel-ink: #001d35; --suelo: #c8b796; --warn: #b3261e; --sim: #8c4a00; --sim-bg: #ffe2c2;
+  --hover: #f2f6f1; --accent: #2b6b3c; --accent-on: #ffffff; --accent-soft: #dcefd6; --accent-ink: #12351d;
+  --sel: #d4ecc9; --sel-ink: #12351d; --suelo: #c8b796; --warn: #b3261e; --sim: #8c4a00; --sim-bg: #ffe2c2;
   --sombra: 0 2px 4px rgb(0 0 0 / .2), 0 -1px 0 rgb(0 0 0 / .02);
   --f-display: "Google Sans", Roboto, Arial, sans-serif;
   --f-ui: "Google Sans Text", "Google Sans", Roboto, Arial, sans-serif;
@@ -25,13 +25,13 @@
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
   --bg: #1f1f1f; --panel: #202124; --fg: #e8eaed; --muted: #9aa0a6; --line: #3c4043; --line-2: #5f6368;
-  --hover: #2d2e31; --accent: #8ab4f8; --accent-on: #062e6f; --accent-soft: #1f3760; --accent-ink: #d3e3fd;
-  --sel: #004a77; --sel-ink: #c2e7ff; --suelo: #3b342a; --warn: #f2b8b5; --sim: #ffb870; --sim-bg: #4a2800;
+  --hover: #2d2e31; --accent: #9fd27a; --accent-on: #12351d; --accent-soft: #24432b; --accent-ink: #d6efc8;
+  --sel: #2f5a37; --sel-ink: #d6efc8; --suelo: #3b342a; --warn: #f2b8b5; --sim: #ffb870; --sim-bg: #4a2800;
   --sombra: 0 2px 6px rgb(0 0 0 / .5); color-scheme: dark; } }
 :root[data-theme="dark"] {
   --bg: #1f1f1f; --panel: #202124; --fg: #e8eaed; --muted: #9aa0a6; --line: #3c4043; --line-2: #5f6368;
-  --hover: #2d2e31; --accent: #8ab4f8; --accent-on: #062e6f; --accent-soft: #1f3760; --accent-ink: #d3e3fd;
-  --sel: #004a77; --sel-ink: #c2e7ff; --suelo: #3b342a; --warn: #f2b8b5; --sim: #ffb870; --sim-bg: #4a2800;
+  --hover: #2d2e31; --accent: #9fd27a; --accent-on: #12351d; --accent-soft: #24432b; --accent-ink: #d6efc8;
+  --sel: #2f5a37; --sel-ink: #d6efc8; --suelo: #3b342a; --warn: #f2b8b5; --sim: #ffb870; --sim-bg: #4a2800;
   --sombra: 0 2px 6px rgb(0 0 0 / .5); color-scheme: dark; }
 
 html, body { height: 100%; }
@@ -410,6 +410,36 @@ body.vista-activa #vistas { left: 0; right: 0; top: 0; padding: 10px 12px; backg
   .leaflet-bottom.leaflet-right { bottom: 132px; }
 }
 @media (prefers-reduced-motion: reduce) { .panel, .accion .circ { transition: none; } }
+
+/* Portada: escena plana (cielo, nubes, colinas) con las siluetas de las especies del plan; se cierra con «Entrar». */
+#portada { position: fixed; inset: 0; z-index: 3000; overflow: hidden; color-scheme: light;
+  background: linear-gradient(#d4ecf7 0%, #eaf5fb 40%, #ffffff 75%); font-family: var(--f-ui);
+  transition: opacity .5s ease, transform .5s ease; }
+#portada.saliendo { opacity: 0; transform: scale(1.03); pointer-events: none; }
+#portada .texto { position: absolute; z-index: 10; top: clamp(72px, 12vh, 130px); left: 50%; transform: translateX(-50%);
+  width: min(92vw, 860px); text-align: center; }
+#portada h1 { margin: 0; font: 700 clamp(34px, 6.2vw, 76px)/1.04 var(--f-display); color: #2b6b3c; letter-spacing: -.02em; text-wrap: balance; }
+#portada .sub { margin: 18px 0 10px; font: 500 clamp(18px, 2.3vw, 28px)/1.25 var(--f-display); color: #3c9a4c; }
+#portada .desc { margin: 0 auto; max-width: 60ch; font-size: clamp(14px, 1.3vw, 16px); line-height: 1.55; color: #55665b; text-wrap: pretty; }
+#portada .cta { display: flex; gap: 12px; justify-content: center; margin-top: 26px; flex-wrap: wrap; }
+#portada .cta button { display: inline-flex; align-items: center; gap: 8px; border: 0; border-radius: 999px; cursor: pointer;
+  padding: 13px 26px; font: 500 16px/1 var(--f-display); transition: transform .15s ease, box-shadow .15s ease, background .15s; }
+#portada .cta .prim { background: #2b6b3c; color: #fff; box-shadow: 0 6px 18px rgb(43 107 60 / .28); }
+#portada .cta .prim:hover { background: #225631; transform: translateY(-1px); }
+#portada .cta .sec { background: #fff; color: #2b6b3c; box-shadow: inset 0 0 0 1.5px #2b6b3c; }
+#portada .cta .sec:hover { background: #f2f6f1; }
+#portada .cta button:focus-visible { outline: 3px solid #8fcf5a; outline-offset: 3px; }
+#portada .escena { position: absolute; left: 0; right: 0; bottom: 0; height: 46vh; }
+#portada .escena svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+#portada .planta { position: absolute; height: calc(var(--h) * min(1vh, 1.25vw)); aspect-ratio: 1080 / 1350; background: var(--c);
+  -webkit-mask: var(--m) center / 100% 100% no-repeat; mask: var(--m) center / 100% 100% no-repeat;
+  bottom: calc(var(--b) - var(--p) * var(--h) * min(1vh, 1.25vw)); transform: translateX(-50%); transform-origin: 50% 100%;
+  animation: brotar .7s cubic-bezier(.2,.9,.3,1.2) both; animation-delay: var(--d); }
+#portada .nube { position: absolute; z-index: 0; fill: #fff; opacity: .95; animation: nube linear infinite; }
+@keyframes brotar { from { transform: translateX(-50%) scale(.2); opacity: 0; } to { transform: translateX(-50%) scale(1); opacity: 1; } }
+@keyframes nube { from { transform: translateX(-30vw); } to { transform: translateX(130vw); } }
+@media (max-width: 640px) { #portada .escena { height: 40vh; } }
+@media (prefers-reduced-motion: reduce) { #portada, #portada .planta, #portada .nube { animation: none; transition: none; } }
 </style>
 
 </head>
@@ -571,6 +601,25 @@ body.vista-activa #vistas { left: 0; right: 0; top: 0; padding: 10px 12px; backg
     <div class="barra-inf"><span id="coords">Mueve el cursor sobre el mapa</span></div>
   </main>
 </div>
+
+
+<section id="portada" role="dialog" aria-modal="true" aria-labelledby="portada-titulo">
+  <div class="texto">
+    <h1 id="portada-titulo">Restaurar el semidesierto, planta por planta</h1>
+    <p class="sub">Qué comprar, cuánto y dónde sembrar cada especie</p>
+    <p class="desc">Agaves, nopales, mezquite y yuca acomodados en los 31 polígonos del predio para cumplir la meta del plan al menor costo y con la menor competencia entre vecinas.</p>
+    <div class="cta">
+      <button type="button" class="prim" id="portada-entrar">Entrar al mapa <span class="ms" aria-hidden="true">arrow_forward</span></button>
+      <button type="button" class="sec" id="portada-compra">Ver el plan de compra</button>
+    </div>
+  </div>
+  <div class="escena" id="portada-escena" aria-hidden="true">
+    <svg viewBox="0 0 1440 400" preserveAspectRatio="none" style="z-index:1"><path id="colina-atras" fill="#c9e6a6" d="M0,170 C240,90 480,110 720,160 C960,210 1200,110 1440,135 L1440,400 L0,400 Z"/></svg>
+    <svg viewBox="0 0 1440 400" preserveAspectRatio="none" style="z-index:3"><path id="colina-media" fill="#a0d27c" d="M0,245 C300,175 560,195 800,248 C1040,300 1260,215 1440,225 L1440,400 L0,400 Z"/>
+      <ellipse cx="610" cy="282" rx="150" ry="18" fill="#b4e5f0" stroke="#8fd3e3" stroke-width="4"/></svg>
+    <svg viewBox="0 0 1440 400" preserveAspectRatio="none" style="z-index:5"><path id="colina-frente" fill="#6db55a" d="M0,335 C360,292 720,302 1080,332 C1260,346 1380,322 1440,316 L1440,400 L0,400 Z"/></svg>
+  </div>
+</section>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
@@ -746,7 +795,36 @@ window.IMAGENES_INLINE = {"cant": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgA
     st.porPol = new Map();
     for (const p of POLIS) st.porPol.set(p.p, new Uint32Array(ESPECIES.length));
     for (let k = 0; k < n; k++) { const m = st.porPol.get(st.pol[k]); if (m) m[st.esp[k]]++; }
+    st.malla = mallaPorPoligono(st);
     P = st;
+  }
+
+  // Malla tresbolillo de cada polígono: distancia entre vecinas y dirección de una vecina (en UTM).
+  // La orientación cambia de un polígono a otro; con ella cada hexágono de «Por polígonos» es la celda
+  // de Voronoi de su planta y los hexágonos quedan pegados.
+  function mallaPorPoligono(st) {
+    const { gx0, gy0, gw, gh, inicio, orden } = st.idx, malla = new Map(), muestras = new Map();
+    for (let k = 0; k < st.n; k += 7) { const l = muestras.get(st.pol[k]) || []; if (l.length < 25) { l.push(k); muestras.set(st.pol[k], l); } }
+    for (const [pol, ks] of muestras) {
+      const dist = [], angs = [];
+      for (const k of ks) {
+        const E = st.E[k], N = st.N[k]; let mejor = Infinity, dx = 0, dy = 0;
+        const cx = Math.floor(E / CELDA) - gx0, cy = Math.floor(N / CELDA) - gy0;
+        for (let y = Math.max(0, cy - 1); y <= Math.min(gh - 1, cy + 1); y++) for (let x = Math.max(0, cx - 1); x <= Math.min(gw - 1, cx + 1); x++) {
+          const c = y * gw + x;
+          for (let q = inicio[c]; q < inicio[c + 1]; q++) {
+            const j = orden[q]; if (j === k || st.pol[j] !== pol) continue;
+            const ex = st.E[j] - E, ny = st.N[j] - N, d2 = ex * ex + ny * ny;
+            if (d2 > 0.25 && d2 < mejor) { mejor = d2; dx = ex; dy = ny; }
+          }
+        }
+        if (mejor < Infinity) { dist.push(Math.sqrt(mejor)); angs.push(((Math.atan2(dy, dx) % (Math.PI / 3)) + Math.PI / 3) % (Math.PI / 3)); }
+      }
+      if (!dist.length) continue;
+      const med = (v) => v.slice().sort((a, b) => a - b)[v.length >> 1];
+      malla.set(pol, { a: med(dist), ang: med(angs) });
+    }
+    return malla;
   }
 
   function generarSimulada() {
@@ -856,6 +934,17 @@ window.IMAGENES_INLINE = {"cant": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgA
     return 40075016.686 * Math.cos(map.getCenter().lat * Math.PI / 180) / (256 * Math.pow(2, z));
   }
 
+  // Hexágono de Voronoi de una malla triangular cuya vecina está en (vx, vy) píxeles: vértices a ±30° de las vecinas, a |v|/√3.
+  function hexagonoMalla(ctx, x, y, vx, vy) {
+    const k = 1.02 / Math.sqrt(3); // 2 % de más para que el suavizado no deje rendijas
+    for (let i = 0; i < 6; i++) {
+      const t = Math.PI / 6 + i * Math.PI / 3, c = Math.cos(t), s = Math.sin(t);
+      const px = x + k * (vx * c - vy * s), py = y + k * (vx * s + vy * c);
+      i ? ctx.lineTo(px, py) : ctx.moveTo(px, py);
+    }
+    ctx.closePath();
+  }
+
   function hexagono(ctx, x, y, r) {
     ctx.moveTo(x, y - r);
     ctx.lineTo(x + r * 0.866, y - r * 0.5); ctx.lineTo(x + r * 0.866, y + r * 0.5);
@@ -893,6 +982,19 @@ window.IMAGENES_INLINE = {"cant": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgA
       const n0 = Math.min(a[1], b[1], c[1], d[1]) - margen, n1 = Math.max(a[1], b[1], c[1], d[1]) + margen;
 
       const modo = r < 1.6 ? "pixel" : (simbolo === "pol" || r < 3.5) ? "hex" : "img";
+      const pegados = simbolo === "pol" && modo === "hex" && P.malla && P.malla.size;
+      const vecina = new Map(); // polígono → vector a una vecina, en píxeles de esta tesela
+      const vectorVecina = (k) => {
+        const pol = P.pol[k]; let v = vecina.get(pol);
+        if (!v) {
+          const m = P.malla.get(pol); if (!m) return null;
+          const p0 = map.project([P.lat[k], P.lng[k]], z);
+          const [la, lo] = utmALatLng(P.E[k] + m.a * Math.cos(m.ang), P.N[k] + m.a * Math.sin(m.ang));
+          const p1 = map.project([la, lo], z);
+          v = [p1.x - p0.x, p1.y - p0.y]; vecina.set(pol, v);
+        }
+        return v;
+      };
       if (modo === "pixel") r = Math.max(0.7, r);
       const sel = seleccion;
       const cambiadas = [];
@@ -916,7 +1018,7 @@ window.IMAGENES_INLINE = {"cant": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgA
               muestra.especie = s; muestra.atenuado = atenuado;
             }
           }
-        } else grupos[s].push(x, y, atenuado ? 1 : 0);
+        } else grupos[s].push(x, y, atenuado ? 1 : 0, k);
         if (P.cam[k]) cambiadas.push(x, y);
       });
 
@@ -942,16 +1044,19 @@ window.IMAGENES_INLINE = {"cant": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgA
           ctx.fillStyle = ESPECIES[s].color;
           if (modo === "pixel") {
             const w = r * 2;
-            for (let q = 0; q < g.length; q += 3) if (g[q + 2] === atenuado) ctx.fillRect(g[q] - r, g[q + 1] - r, w, w);
+            for (let q = 0; q < g.length; q += 4) if (g[q + 2] === atenuado) ctx.fillRect(g[q] - r, g[q + 1] - r, w, w);
           } else if (modo === "img" && im && im.complete && im.naturalWidth) {
             // la imagen ocupa ~3.9 m en su lado mayor, conservando proporciones
             const lado = r * 2.6, esc = lado / Math.max(im.naturalWidth, im.naturalHeight);
             const w = im.naturalWidth * esc, h = im.naturalHeight * esc;
-            for (let q = 0; q < g.length; q += 3) if (g[q + 2] === atenuado) ctx.drawImage(im, g[q] - w / 2, g[q + 1] - h / 2, w, h);
+            for (let q = 0; q < g.length; q += 4) if (g[q + 2] === atenuado) ctx.drawImage(im, g[q] - w / 2, g[q + 1] - h / 2, w, h);
           } else {
             ctx.beginPath();
             const rh = modo === "img" ? r * 0.45 : r; // en vista de imágenes, los huecos se marcan pequeños
-            for (let q = 0; q < g.length; q += 3) if (g[q + 2] === atenuado) hexagono(ctx, g[q], g[q + 1], rh);
+            for (let q = 0; q < g.length; q += 4) if (g[q + 2] === atenuado) {
+              const v = pegados && vectorVecina(g[q + 3]);
+              if (v) hexagonoMalla(ctx, g[q], g[q + 1], v[0], v[1]); else hexagono(ctx, g[q], g[q + 1], rh);
+            }
             ctx.fill();
             if (r > 5) { ctx.strokeStyle = "rgba(20,14,8,.35)"; ctx.lineWidth = 0.8; ctx.stroke(); }
           }
@@ -2049,6 +2154,74 @@ window.IMAGENES_INLINE = {"cant": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgA
   window.addEventListener("resize", () => { clearTimeout(espera); espera = setTimeout(() => { if (vista === "mos") dibujarMosaico(); else if (vista === "cmp") dibujarGraficas(); }, 120); });
   pintarParametros();
   ponerVista(vista);
+})();
+
+</script>
+<script>
+// Portada: coloca las siluetas de las especies sobre las colinas y se cierra con «Entrar al mapa» (o Esc / Enter).
+(() => {
+  const portada = document.getElementById("portada");
+  if (!portada) return;
+  const escena = document.getElementById("portada-escena");
+  const IMG = window.IMAGENES_INLINE || {};
+
+  // Margen transparente bajo cada silueta (fracción de su alto) para que la planta pise la colina.
+  const PIE = { cant: 0, enge: 0, lech: .212, pros: .04, robu: .054, salm: .194, scab: .212, stre: 0, stri: .112, yucc: 0 };
+  // Verdes del banner: cada silueta se pinta con uno de ellos (la forma sigue siendo la de la especie).
+  const V = { lima: "#a5d65a", claro: "#8fcf5a", medio: "#5fb35a", teal: "#3f9e6e", oscuro: "#2f7a4b", palido: "#c5e88a" };
+  // [especie, colina, x %, alto (vh), retardo s, color]
+  const PLANTAS = [
+    ["pros", "atras", 9, 30, 0.10, V.medio], ["scab", "atras", 72, 10, 0.20, V.oscuro], ["stre", "atras", 87, 18, 0.15, V.teal],
+    ["cant", "media", 21, 15, 0.30, V.teal], ["salm", "media", 33, 11, 0.40, V.oscuro], ["robu", "media", 80, 15, 0.35, V.lima], ["yucc", "media", 94, 18, 0.25, V.oscuro],
+    ["lech", "frente", 13, 9, 0.55, V.oscuro], ["stri", "frente", 28, 8, 0.65, V.palido], ["lech", "frente", 58, 7, 0.70, V.teal],
+    ["enge", "frente", 69, 12, 0.50, V.oscuro], ["salm", "frente", 97, 9, 0.60, V.palido], ["stri", "frente", 2, 7, 0.75, V.oscuro],
+  ];
+  const CAPA = { atras: 2, media: 4, frente: 6 };
+
+  // Altura de la colina en x (% del ancho) muestreando el trazo del SVG (viewBox 1440 × 400).
+  const perfiles = {};
+  for (const c of Object.keys(CAPA)) {
+    const path = document.getElementById("colina-" + c), L = path.getTotalLength(), pts = [];
+    for (let i = 0; i <= 400; i++) { const p = path.getPointAtLength(L * i / 400); if (p.y < 399) pts.push(p); }
+    perfiles[c] = (xPct) => {
+      const x = xPct / 100 * 1440; let mejor = pts[0];
+      for (const p of pts) if (Math.abs(p.x - x) < Math.abs(mejor.x - x) && p.y < 399) mejor = p;
+      return (400 - mejor.y) / 400 * 100;
+    };
+  }
+
+  for (const [id, colina, x, h, d, c] of PLANTAS) {
+    if (!IMG[id]) continue;
+    const el = document.createElement("div");
+    el.className = "planta";
+    el.style.cssText = `left:${x}%; z-index:${CAPA[colina]}; --h:${h}; --p:${PIE[id]}; --b:${(perfiles[colina](x) - 1.5).toFixed(2)}%; --d:${d}s; --c:${c}`;
+    el.style.setProperty("--m", `url("${IMG[id]}")`);
+    escena.appendChild(el);
+  }
+
+  // Nubes planas que cruzan el cielo despacio.
+  const NUBE = '<path d="M20 60 a28 28 0 0 1 30-34 a36 36 0 0 1 66-6 a26 26 0 0 1 38 20 a20 20 0 0 1 -4 40 H28 a20 20 0 0 1 -8 -20z"/>';
+  [[8, 150, 70, -10], [22, 110, 95, -55], [14, 90, 120, -85], [30, 130, 85, -30]].forEach(([top, w, dur, delay]) => {
+    const s = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    s.setAttribute("viewBox", "0 0 160 80"); s.setAttribute("class", "nube"); s.setAttribute("aria-hidden", "true");
+    s.style.cssText = `top:${top}vh; left:0; width:${w}px; animation-duration:${dur}s; animation-delay:${delay}s`;
+    s.innerHTML = NUBE; portada.insertBefore(s, portada.firstChild);
+  });
+
+  document.body.style.overflow = "hidden";
+  const entrar = document.getElementById("portada-entrar");
+  function cerrar(vista) {
+    if (portada.classList.contains("saliendo")) return;
+    portada.classList.add("saliendo");
+    if (vista) document.querySelector(`#vistas [data-v="${vista}"]`)?.click();
+    const fin = () => { portada.hidden = true; window.SIEMBRA?.invalidar?.(); document.getElementById("buscar")?.focus({ preventScroll: true }); };
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) fin(); else setTimeout(fin, 500);
+    document.removeEventListener("keydown", teclas);
+  }
+  function teclas(e) { if (e.key === "Escape" || (e.key === "Enter" && document.activeElement === document.body)) cerrar(); }
+  entrar.addEventListener("click", () => cerrar());
+  document.getElementById("portada-compra").addEventListener("click", () => cerrar("com"));
+  document.addEventListener("keydown", teclas);
 })();
 
 </script>
