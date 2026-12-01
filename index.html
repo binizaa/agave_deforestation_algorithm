@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#101A15" />
+<title>Optimización para la reforestación del semidesierto</title>
+<style>
+  :root{
+    --agave:#2F7A55; --agave-deep:#21603F; --agave-soft:#E1EFE6; --agave-tint:#F3F9F5;
+    --ocre:#D9822B; --ocre-soft:#FBE8D2; --ocre-deep:#9A5413;
+    --paper:#F7F4EC; --surface:#FFFFFF; --surface-2:#EFEBE0;
+    --ink:#14201A; --ink-2:#2E3A33; --ink-mute:#5F6B63; --ink-faint:#8F998F;
+    --border:#E2DCCD; --divider:#ECE6D8;
+    --success:#2E7D5B;
+    --font-sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,system-ui,sans-serif;
+    --font-serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+    --font-mono:ui-monospace,"SF Mono","Cascadia Mono","Segoe UI Mono","Roboto Mono",Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  html{-webkit-text-size-adjust:100%;}
+  body{background:var(--paper); color:var(--ink); font-family:var(--font-sans);
+    font-size:16px; line-height:1.55; -webkit-font-smoothing:antialiased; overflow-x:hidden;}
+  ::selection{background:var(--agave-soft); color:var(--agave-deep);}
+  .wrap{max-width:680px; margin:0 auto; padding:0 22px;}
+  .eyebrow{font-size:11px; letter-spacing:.22em; text-transform:uppercase; font-weight:700; color:var(--agave-deep);}
+
+  /* Hero */
+  .hero{position:relative; overflow:hidden;
+    background:linear-gradient(160deg,#1C2B23 0%,#101A15 55%,#3A2814 125%);
+    color:#F1E6CF; padding:calc(env(safe-area-inset-top) + 30px) 0 40px;
+    min-height:100svh; display:flex; flex-direction:column;}
+  .hero::after{content:""; position:absolute; right:-90px; top:-70px; width:300px; height:300px;
+    border-radius:50%; background:radial-gradient(circle,#4FA877 0%,transparent 70%); opacity:.45; pointer-events:none;}
+  .hero::before{content:""; position:absolute; left:-70px; bottom:60px; width:260px; height:260px;
+    border-radius:50%; background:radial-gradient(circle,var(--ocre) 0%,transparent 70%); opacity:.35; pointer-events:none;}
+  .hero .wrap{position:relative; z-index:1; flex:1; display:flex; flex-direction:column;}
+  .hero-top{display:flex; align-items:center; gap:13px; margin-bottom:auto;}
+  .logo-mark{width:46px; height:46px; flex:none; background:#fff; border-radius:12px;
+    display:grid; place-items:center; box-shadow:0 8px 22px -10px rgba(79,168,119,.7);}
+  .logo-mark img{width:36px; height:36px; object-fit:contain;}
+  .hero-top .brand{font-size:13px; line-height:1.25; color:#E3DCCB;}
+  .hero-top .brand b{color:#fff; font-weight:700; display:block; letter-spacing:.02em;}
+  .hero-top .brand span{color:#A9B3A6; font-size:11px; letter-spacing:.06em;}
+  .hero-head{padding:30px 0 6px;}
+  .hero .kicker{color:#F0C793;}
+  .hero h1{font-family:var(--font-serif); font-weight:400; font-size:clamp(33px,9vw,46px);
+    line-height:1.05; letter-spacing:-.01em; margin:14px 0 0; color:#fff; text-wrap:balance;}
+  .hero h1 em{font-style:italic; color:#F2A65A;}
+  .hero .lede{color:#E3DCCB; font-size:15px; line-height:1.55; margin:16px 0 0; max-width:38ch;}
+
+  .stats{display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; margin-top:28px;}
+  .stat{background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.12);
+    border-radius:18px; padding:18px 10px 15px; text-align:center;
+    opacity:0; transform:translateY(14px); animation:rise .6s cubic-bezier(.2,.9,.3,1.1) forwards;}
+  .stat:nth-child(1){animation-delay:.15s;} .stat:nth-child(2){animation-delay:.30s;} .stat:nth-child(3){animation-delay:.45s;}
+  @keyframes rise{to{opacity:1; transform:translateY(0);}}
+  .stat .num{font-family:var(--font-mono); font-weight:600; color:#fff; font-size:clamp(22px,7vw,32px);
+    line-height:1; letter-spacing:-.02em; font-variant-numeric:tabular-nums;
+    display:flex; align-items:baseline; justify-content:center; gap:1px;}
+  .stat .num .unit{font-size:.5em; color:#F2A65A; margin-left:1px;}
+  .stat .num.green{color:#86E0AE;}
+  .stat .cap{font-size:10.5px; letter-spacing:.05em; text-transform:uppercase; color:#BFC7BA; margin-top:8px; line-height:1.3;}
+  .stat .cap b{color:#F0C793;}
+  .scroll-hint{text-align:center; margin-top:26px; color:#7F8A80; font-size:12px; letter-spacing:.1em;
+    text-transform:uppercase; animation:bob 1.8s ease-in-out infinite;}
+  .scroll-hint svg{display:block; margin:6px auto 0; opacity:.7;}
+  @keyframes bob{0%,100%{transform:translateY(0);}50%{transform:translateY(5px);}}
+
+  /* Sections */
+  section{padding:54px 0;}
+  .sec-mark{display:inline-flex; align-items:center; gap:9px; margin-bottom:14px;}
+  .sec-mark .bar{width:26px; height:3px; border-radius:99px; background:linear-gradient(90deg,var(--agave),var(--ocre));}
+  h2{font-family:var(--font-serif); font-weight:400; font-size:clamp(27px,7.5vw,34px); line-height:1.12;
+    letter-spacing:-.01em; margin:0 0 18px; text-wrap:balance;}
+  h2 em{font-style:italic; color:var(--agave);}
+  p.body{font-size:16px; color:var(--ink-2); margin:0 0 16px;}
+  p.body:last-child{margin-bottom:0;}
+
+  .grid{display:grid; gap:12px; margin-top:22px;}
+  .card{display:flex; gap:14px; align-items:flex-start; border:1px solid var(--border); border-radius:16px; padding:16px 18px;}
+  .card .ico{flex:none; width:40px; height:40px; border-radius:11px; display:grid; place-items:center;}
+  .card .ico svg{width:21px; height:21px;}
+  .card b{display:block; font-size:15.5px; margin-bottom:2px;}
+  .card span{font-size:13.5px; color:var(--ink-mute); line-height:1.45;}
+  .problema{background:var(--surface);}
+  .problema .card{background:var(--paper);}
+  .problema .ico{background:var(--ocre-soft); color:var(--ocre-deep);}
+  .solucion .card{background:var(--surface); transition:border-color .2s, box-shadow .2s, transform .2s;}
+  .solucion .card:hover{border-color:var(--agave); box-shadow:0 12px 30px -20px rgba(47,122,85,.5); transform:translateY(-2px);}
+  .solucion .ico{background:var(--agave-soft); color:var(--agave-deep);}
+
+  /* Especies */
+  .especies{background:var(--surface-2);}
+  .sp-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin-top:22px;}
+  .sp{background:var(--surface); border:1px solid var(--border); border-radius:16px;
+    padding:12px 12px 12px; display:flex; gap:10px; align-items:center;}
+  .sp img{width:54px; height:54px; object-fit:contain; flex:none;}
+  .sp i{font-family:var(--font-serif); font-size:14.5px; display:block; line-height:1.2; color:var(--ink);}
+  .sp small{display:block; font-size:11.5px; color:var(--ink-mute); margin-top:3px; font-family:var(--font-mono);}
+  .sp .surv{height:4px; border-radius:99px; background:var(--divider); margin-top:6px; overflow:hidden;}
+  .sp .surv div{height:100%; background:linear-gradient(90deg,var(--agave),#6CC093); border-radius:99px;}
+  .note{font-size:12.5px; color:var(--ink-mute); margin-top:12px;}
+
+  .howto{margin-top:22px; background:var(--ink); color:#E3DCCB; border-radius:20px; padding:22px 22px 24px; position:relative; overflow:hidden;}
+  .howto::after{content:""; position:absolute; right:-50px; top:-50px; width:180px; height:180px; border-radius:50%;
+    background:radial-gradient(circle,var(--ocre) 0%,transparent 70%); opacity:.35;}
+  .howto .eyebrow{color:#F0C793; position:relative;}
+  .howto h3{font-family:var(--font-serif); font-weight:400; color:#fff; font-size:23px; margin:8px 0 10px; line-height:1.2; position:relative;}
+  .howto p{font-size:14px; color:#CBD2C6; margin:0; position:relative; line-height:1.55;}
+  .chips{display:flex; flex-wrap:wrap; gap:8px; margin-top:16px; position:relative;}
+  .chip{font-family:var(--font-mono); font-size:11.5px; padding:5px 12px; border-radius:999px;
+    background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.14); color:#F1E6CF;}
+
+  .qr-box{position:relative; display:flex; align-items:center; gap:16px; margin-top:20px;
+    padding-top:18px; border-top:1px solid rgba(255,255,255,.12);}
+  .qr{flex:none; width:118px; height:118px; background:#fff; border-radius:14px; padding:10px; display:block;}
+  .qr img{width:100%; height:100%; display:block;}
+  .qr-box b{display:block; color:#fff; font-size:15.5px;}
+  .qr-box span{display:block; font-size:13px; color:#CBD2C6; margin-top:2px;}
+  .qr-link{display:inline-block; margin-top:8px; font-family:var(--font-mono); font-size:12px; color:#F0C793;
+    word-break:break-all; text-decoration:none; border-bottom:1px solid rgba(240,199,147,.4);}
+  .qr-link:hover{color:#fff;}
+
+  .steps{counter-reset:s; margin:22px 0 0; padding:0; list-style:none; display:grid; gap:10px;}
+  .steps li{counter-increment:s; position:relative; padding:0 0 0 42px; font-size:14.5px; color:var(--ink-2);}
+  .steps li::before{content:counter(s); position:absolute; left:0; top:-1px; width:28px; height:28px; border-radius:50%;
+    background:var(--agave); color:#fff; font:600 13px/28px var(--font-mono); text-align:center;}
+  .steps li b{color:var(--ink);}
+
+  /* Resultados */
+  .resultados{background:var(--surface-2);}
+  .result-hero{background:linear-gradient(135deg,#1C2B23 0%,#101A15 60%,#3A2814 120%); color:#F1E6CF;
+    border-radius:24px; padding:30px 26px; position:relative; overflow:hidden; margin-top:6px;}
+  .result-hero::after{content:""; position:absolute; right:-60px; top:-60px; width:230px; height:230px; border-radius:50%;
+    background:radial-gradient(circle,#4FA877 0%,transparent 70%); opacity:.45;}
+  .result-hero .eyebrow{color:#F0C793; position:relative;}
+  .result-hero .big{font-family:var(--font-mono); font-weight:600; color:#fff; font-size:clamp(46px,15vw,68px);
+    line-height:1; letter-spacing:-.03em; margin:10px 0 4px; position:relative; font-variant-numeric:tabular-nums;}
+  .result-hero .big .unit{font-size:.4em; color:#F2A65A;}
+  .result-hero .big-cap{font-size:15px; color:#E3DCCB; position:relative; max-width:34ch;}
+  .compare{margin-top:18px; position:relative;}
+  .bar-row{margin-bottom:14px;}
+  .bar-row .label{display:flex; justify-content:space-between; align-items:baseline; font-size:12.5px; color:#BFC7BA; margin-bottom:7px; gap:10px;}
+  .bar-row .label .amt{font-family:var(--font-mono); font-weight:600; color:#fff; font-size:14px; white-space:nowrap;}
+  .track{height:13px; border-radius:99px; background:rgba(255,255,255,.1); overflow:hidden;}
+  .track .fill{height:100%; border-radius:99px; width:0; transition:width 1.2s cubic-bezier(.2,.8,.2,1);}
+  .fill.base{background:linear-gradient(90deg,#6B756D,#97A098);}
+  .fill.opt{background:linear-gradient(90deg,#4FA877,#F2A65A);}
+
+  .res-tiles{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:18px;}
+  .res-tile{background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:18px;}
+  .res-tile .v{font-family:var(--font-mono); font-weight:600; font-size:24px; letter-spacing:-.02em; color:var(--ink);}
+  .res-tile .v.ag{color:var(--agave-deep);} .res-tile .v.oc{color:var(--ocre-deep);}
+  .res-tile .k{font-size:12px; color:var(--ink-mute); margin-top:4px; line-height:1.35;}
+
+  .methods{margin-top:22px; background:var(--surface); border:1px solid var(--border); border-radius:20px; padding:20px 20px 8px;}
+  .methods h3{font-family:var(--font-serif); font-weight:400; font-size:21px; margin:6px 0 4px;}
+  .methods p{font-size:13.5px; color:var(--ink-mute); margin:0 0 14px;}
+  .m-row{padding:12px 0; border-top:1px solid var(--divider);}
+  .m-row .top{display:flex; justify-content:space-between; gap:10px; font-size:14px;}
+  .m-row .top b{font-weight:600;}
+  .m-row .top .mono{font-family:var(--font-mono); font-size:13px; color:var(--ink-2); white-space:nowrap;}
+  .m-row .mtrack{height:8px; border-radius:99px; background:var(--divider); margin-top:7px; overflow:hidden;}
+  .m-row .mtrack div{height:100%; border-radius:99px; background:var(--ocre); width:0; transition:width 1.2s cubic-bezier(.2,.8,.2,1);}
+  .m-row.best .mtrack div{background:var(--agave);}
+  .m-row .sub{font-size:12px; color:var(--ink-mute); margin-top:5px;}
+
+  /* Equipo */
+  .equipo{background:var(--surface);}
+  .member{display:flex; align-items:center; gap:14px; background:var(--paper); border:1px solid var(--border); border-radius:16px; padding:14px 16px;}
+  .member .av{flex:none; width:54px; height:54px; border-radius:50%; padding:2px;}
+  .member .av img{width:100%; height:100%; border-radius:50%; object-fit:cover; display:block; background:var(--surface-2);}
+  .member:nth-child(1) .av{background:linear-gradient(135deg,var(--agave),var(--agave-deep));}
+  .member:nth-child(2) .av{background:linear-gradient(135deg,var(--ocre),var(--ocre-deep));}
+  .member:nth-child(3) .av{background:linear-gradient(135deg,#6E8B3D,#4A6326);}
+  .member b{font-size:15.5px; display:block;}
+  .member span{font-size:12.5px; color:var(--ink-mute);}
+  .advisor{margin-top:14px; display:flex; align-items:center; gap:14px; background:var(--agave-tint);
+    border:1px solid var(--agave-soft); border-radius:16px; padding:16px 18px;}
+  .advisor .av{flex:none; width:46px; height:46px; border-radius:50%; background:#fff; border:1px solid var(--agave-soft);
+    display:grid; place-items:center; color:var(--agave-deep); font-weight:700; font-size:15px; font-family:var(--font-mono);}
+  .advisor .role{font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--agave-deep); font-weight:700;}
+  .advisor b{font-size:15.5px; display:block; margin-top:1px;}
+  .inst{margin-top:24px; text-align:center; padding-top:22px; border-top:1px solid var(--border);}
+  .inst .tec{font-family:var(--font-serif); font-size:21px;}
+  .inst .tec em{font-style:italic; color:var(--agave);}
+  .inst .sub{font-size:12.5px; color:var(--ink-faint); margin-top:4px; letter-spacing:.04em;}
+
+  footer{background:var(--ink); color:#7F8A80; text-align:center; padding:26px 22px calc(env(safe-area-inset-bottom) + 26px); font-size:12px;}
+  footer .fmark{display:inline-flex; align-items:center; gap:8px; color:#A9B3A6; margin-bottom:6px;}
+
+  @media (min-width:560px){
+    .grid{grid-template-columns:1fr 1fr;}
+    .sp-grid{grid-template-columns:repeat(2,1fr);}
+    .res-tiles{grid-template-columns:repeat(4,1fr);}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important; transition:none!important;}
+    .stat{opacity:1; transform:none;}
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-top">
+      <div class="logo-mark"><img src="img/salm.png" alt="" /></div>
+      <div class="brand">
+        <b>Agave · Restauración del semidesierto</b>
+        <span>Proyecto de optimización · ITESM</span>
+      </div>
+    </div>
+
+    <div class="hero-head">
+      <div class="eyebrow kicker">Optimización para la reforestación</div>
+      <h1>Más plantas vivas con el <em>mismo presupuesto</em></h1>
+      <p class="lede">Un modelo matemático que decide cuántas plantas nativas comprar, cuántas reponer
+        y dónde sembrar cada una en 196 hectáreas de un proyecto de CONAFOR, para que el
+        matorral se recupere de forma pareja y al menor costo.</p>
+    </div>
+
+    <div class="stats">
+      <div class="stat">
+        <div class="num green"><span data-count="92">0</span><span class="unit">%</span></div>
+        <div class="cap"><b>De la meta</b> viva a los 2 años</div>
+      </div>
+      <div class="stat">
+        <div class="num"><span data-prefix="$" data-count="13200" data-comma="1">$0</span></div>
+        <div class="cap"><b>MXN</b> por hectárea</div>
+      </div>
+      <div class="stat">
+        <div class="num"><span data-prefix="−" data-count="31">0</span><span class="unit">%</span></div>
+        <div class="cap"><b>Competencia</b> entre plantas vecinas</div>
+      </div>
+    </div>
+
+    <div class="scroll-hint">
+      Desliza para conocer el proyecto
+      <svg width="20" height="12" viewBox="0 0 20 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l7 6 7-6"/></svg>
+    </div>
+  </div>
+</header>
+
+<!-- MAPA INTERACTIVO -->
+<section class="mapa">
+  <div class="wrap">
+    <div class="howto" style="margin-top:0">
+      <div class="eyebrow">Además</div>
+      <h3>Un mapa de siembra interactivo</h3>
+      <p>El sitio dibuja los 31 polígonos sobre el mapa real con cada planta en su posición. Permite comparar
+        escenarios de presupuesto, ver la plantilla de cada polígono y volver a correr el modelo con otros parámetros.</p>
+      <div class="chips">
+        <span class="chip">Python</span>
+        <span class="chip">NumPy · Numba</span>
+        <span class="chip">GeoPandas</span>
+        <span class="chip">Recocido simulado</span>
+        <span class="chip">Monte Carlo</span>
+        <span class="chip">Leaflet</span>
+      </div>
+      <div class="qr-box">
+        <a class="qr" href="https://agave-deforestation-algorithm.vercel.app" target="_blank" rel="noopener">
+          <img src="img/qr.svg" alt="Código QR del mapa de siembra" />
+        </a>
+        <div>
+          <b>Escanea y explora el mapa</b>
+          <span>Ábrelo en tu celular o entra directo:</span>
+          <a class="qr-link" href="https://agave-deforestation-algorithm.vercel.app" target="_blank" rel="noopener">agave-deforestation-algorithm.vercel.app →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEMA -->
+<section class="problema">
+  <div class="wrap">
+    <div class="sec-mark"><span class="bar"></span><span class="eyebrow">El problema</span></div>
+    <h2>Reforestar el semidesierto <em>sin desperdiciar una planta</em></h2>
+    <p class="body">El predio tiene <b>31 polígonos y 196 hectáreas</b> de matorral degradado. La meta es llegar a
+      <b>658 plantas por hectárea</b> de diez especies nativas, pero hoy solo hay unas 122 (el 19 %). El presupuesto
+      es fijo, no todas las plantas sobreviven y la forma de acomodarlas en el terreno también influye.</p>
+
+    <div class="grid">
+      <div class="card">
+        <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V12"/><path d="M12 12C12 7 8 4 3 4c0 5 4 8 9 8z"/><path d="M12 14c0-4 3-7 8-7 0 4-3 7-8 7z"/></svg></div>
+        <div><b>Supervivencia incierta</b><span>Entre 73 % y 93 % de las plantas sobrevive a dos años, según la especie.</span></div>
+      </div>
+      <div class="card">
+        <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+        <div><b>Presupuesto fijo</b><span>Cada hectárea tiene un tope; hay que repartirlo entre siembra y reposición.</span></div>
+      </div>
+      <div class="card">
+        <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="12" r="4"/><circle cx="17" cy="12" r="4"/></svg></div>
+        <div><b>Plantas que compiten</b><span>Dos mezquites juntos se estorban: importa quién queda al lado de quién.</span></div>
+      </div>
+      <div class="card">
+        <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
+        <div><b>Inventario imperfecto</b><span>Se estima que 5 % de las plantas registradas en realidad ya no están.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ESPECIES -->
+<section class="especies">
+  <div class="wrap">
+    <div class="sec-mark"><span class="bar"></span><span class="eyebrow">Las especies</span></div>
+    <h2>Diez especies nativas en <em>una sola malla</em></h2>
+    <p class="body">Agaves, nopales, mezquite y yuca. Cada una tiene su propia meta por hectárea, su precio y su
+      tasa de supervivencia, y el modelo toma en cuenta las tres.</p>
+    <div class="sp-grid" id="sp-grid"></div>
+    <div class="note">Barra verde: supervivencia a dos años (monitoreo 2023).</div>
+  </div>
+</section>
+
+<!-- SOLUCIÓN -->
+<section class="solucion">
+  <div class="wrap">
+    <div class="sec-mark"><span class="bar"></span><span class="eyebrow">La solución</span></div>
+    <h2>Dos modelos que deciden <em>cuántas y dónde</em></h2>
+    <p class="body">Primero se decide qué comprar y después cómo acomodarlo. Los dos modelos se comunican en un
+      solo sentido: la compra fija las cantidades y el acomodo solo las reparte en el espacio.</p>
+
+    <ol class="steps">
+      <li><b>Compra.</b> En cada polígono se elige cuántas plantas sembrar y cuántas reservar para reponer.</li>
+      <li><b>Acomodo.</b> Se diseña una plantilla en tres bolillo que separa a las especies que más compiten.</li>
+      <li><b>Mapa.</b> La plantilla se lleva a la forma real de cada polígono y los conteos se ajustan a la compra.</li>
+      <li><b>Validación.</b> Miles de escenarios simulados prueban el plan antes de llevarlo al campo.</li>
+    </ol>
+
+    <div class="grid">
+      <div class="card">
+        <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="20" x2="4" y2="10"/><line x1="10" y1="20" x2="10" y2="6"/><line x1="16" y1="20" x2="16" y2="12"/><line x1="2" y1="8" x2="22" y2="8" stroke-dasharray="2 3"/></svg></div>
+        <div><b>Compra equilibrada</b><span>Maximiza la cobertura de la especie más rezagada para que ninguna se quede atrás.</span></div>
+      </div>
+      <div class="card">
+        <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.5 15a9 9 0 1 1-2.1-9.4L23 10"/></svg></div>
+        <div><b>Reposición inteligente</b><span>Compra más reposición para las especies frágiles, como <i>A. scabra</i> y la yuca.</span></div>
+      </div>
+      <div class="card">
+        <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="6" r="1.6"/><circle cx="12" cy="6" r="1.6"/><circle cx="19" cy="6" r="1.6"/><circle cx="8.5" cy="12" r="1.6"/><circle cx="15.5" cy="12" r="1.6"/><circle cx="5" cy="18" r="1.6"/><circle cx="12" cy="18" r="1.6"/><circle cx="19" cy="18" r="1.6"/></svg></div>
+        <div><b>Plantilla de 14 × 47</b><span>658 posiciones, exactamente una hectárea, ordenadas con recocido simulado.</span></div>
+      </div>
+      <div class="card">
+        <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="8" r="1.2"/><circle cx="16" cy="16" r="1.2"/><circle cx="12" cy="12" r="1.2"/></svg></div>
+        <div><b>20,000 escenarios</b><span>Simulación Monte Carlo de supervivencia y errores de registro fuera de muestra.</span></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- RESULTADOS -->
+<section class="resultados">
+  <div class="wrap">
+    <div class="sec-mark"><span class="bar"></span><span class="eyebrow">Los resultados</span></div>
+    <h2>Del 19 % al 92 % <em>en dos años</em></h2>
+
+    <div class="result-hero">
+      <div class="eyebrow">Cobertura esperada</div>
+      <div class="big"><span data-count="91.9" data-decimals="1" id="big">0</span><span class="unit">%</span></div>
+      <div class="big-cap">de la meta de 658 plantas por hectárea, viva a los dos años, con $13,200 por hectárea.</div>
+      <div class="compare">
+        <div class="bar-row">
+          <div class="label"><span>Plantas existentes hoy</span><span class="amt">122 / ha</span></div>
+          <div class="track"><div class="fill base" data-w="18.6"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="label"><span>Vivas a los 2 años con el plan</span><span class="amt">605 / ha</span></div>
+          <div class="track"><div class="fill opt" data-w="91.9"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="res-tiles">
+      <div class="res-tile"><div class="v ag">102,568</div><div class="k">Plantas compradas en todo el predio</div></div>
+      <div class="res-tile"><div class="v">$2.42 M</div><div class="k">Costo total del plan (MXN)</div></div>
+      <div class="res-tile"><div class="v oc">−31 %</div><div class="k">Competencia frente a un acomodo al azar</div></div>
+      <div class="res-tile"><div class="v">&lt; 0.8 %</div><div class="k">Distancia máxima a la cota inferior</div></div>
+    </div>
+
+    <div class="methods">
+      <div class="eyebrow">Comparación en campo</div>
+      <h3>¿Cuánto falta a los dos años?</h3>
+      <p>Faltante de plantas respecto a la meta con cuatro formas de sembrar. Abajo, la especie más rezagada.</p>
+      <div class="m-row">
+        <div class="top"><b>Mapa completo</b><span class="mono">8.8 %</span></div>
+        <div class="mtrack"><div data-w="88"></div></div>
+        <div class="sub">Peor especie: 8.9 % · $2.39 M</div>
+      </div>
+      <div class="m-row best">
+        <div class="top"><b>Plantilla por polígono</b><span class="mono">8.3 %</span></div>
+        <div class="mtrack"><div data-w="83"></div></div>
+        <div class="sub">Peor especie: 8.7 % · $2.41 M · la más pareja dentro del presupuesto</div>
+      </div>
+      <div class="m-row">
+        <div class="top"><b>Plantilla única, mismo presupuesto</b><span class="mono">7.8 %</span></div>
+        <div class="mtrack"><div data-w="78"></div></div>
+        <div class="sub">Peor especie: 18.5 % · $2.42 M · una especie se queda muy atrás</div>
+      </div>
+      <div class="m-row">
+        <div class="top"><b>Plantilla única, reponer todo</b><span class="mono">2.6 %</span></div>
+        <div class="mtrack"><div data-w="26"></div></div>
+        <div class="sub">Peor especie: 8.8 % · $2.61 M · se pasa del presupuesto por $196 mil</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EQUIPO -->
+<section class="equipo">
+  <div class="wrap">
+    <div class="sec-mark"><span class="bar"></span><span class="eyebrow">El equipo</span></div>
+    <h2>Las personas detrás del <em>modelo</em></h2>
+
+    <div class="grid">
+      <div class="member"><div class="av"><img src="img/equipo_martinez.jpg" alt="A. Martínez-Páez" /></div><div><b>A. Martínez-Páez</b><span>Estudiante de Ingeniería en Ciencia de Datos y Matemáticas</span></div></div>
+      <div class="member"><div class="av"><img src="img/equipo_padilla.jpg" alt="J. Padilla-Ramos" /></div><div><b>J. Padilla-Ramos</b><span>Estudiante de Ingeniería en Ciencia de Datos y Matemáticas</span></div></div>
+      <div class="member"><div class="av"><img src="img/equipo_cruz.jpg" alt="B. Cruz-Ruiz" /></div><div><b>B. Cruz-Ruiz</b><span>Estudiante de Ingeniería en Ciencia de Datos y Matemáticas</span></div></div>
+    </div>
+
+    <div class="advisor">
+      <div class="av">YS</div>
+      <div><div class="role">Asesora del proyecto</div><b>Dra. Yadira I. Silva Soto</b></div>
+    </div>
+
+    <div class="inst">
+      <div class="tec">Instituto Tecnológico y de <em>Estudios Superiores</em> de Monterrey</div>
+      <div class="sub">ITESM · Proyecto de optimización con impacto ambiental</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="fmark">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <defs><linearGradient id="gf" x1="0" y1="0" x2="24" y2="24"><stop offset="0" stop-color="#4FA877"/><stop offset="1" stop-color="#D9822B"/></linearGradient></defs>
+      <path d="M12 22c-1-6-1-12 0-20 1 8 1 14 0 20zM12 22c-3-4-6-8-9-10 4 1 7 4 9 10zM12 22c3-4 6-8 9-10-4 1-7 4-9 10z" fill="url(#gf)"/>
+    </svg>
+    Optimización para la reforestación del semidesierto
+  </div>
+  <div>Datos del proyecto CONAFOR · ITESM</div>
+</footer>
+
+<script>
+(function(){
+  // Especies: [archivo, nombre, meta plantas/ha, supervivencia 2023]
+  var sp = [
+    ['salm','Agave salmiana',196,.908], ['pros','Prosopis laevigata',86,.818],
+    ['robu','Opuntia robusta',73,.920], ['stre','Opuntia streptacantha',64,.853],
+    ['cant','Opuntia cantabrigiensis',49,.829], ['lech','Agave lechuguilla',42,.927],
+    ['scab','Agave scabra',42,.745], ['stri','Agave striata',42,.914],
+    ['enge','Opuntia engelmannii',38,.819], ['yucc','Yucca filifera',26,.726]
+  ];
+  var g = document.getElementById('sp-grid');
+  sp.forEach(function(s){
+    var d = document.createElement('div'); d.className = 'sp';
+    d.innerHTML = '<img src="img/'+s[0]+'.png" alt="" loading="lazy"><div style="flex:1;min-width:0">'+
+      '<i>'+s[1]+'</i><small>'+s[2]+' plantas/ha · '+Math.round(s[3]*100)+' % viven</small>'+
+      '<div class="surv"><div style="width:'+(s[3]*100)+'%"></div></div></div>';
+    g.appendChild(d);
+  });
+
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function fmt(n, dec, comma){
+    var s = dec ? n.toFixed(dec) : String(Math.round(n));
+    if(comma){ var p = s.split('.'); p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ','); s = p.join('.'); }
+    return s;
+  }
+  function animateCount(el){
+    if(el.dataset.done) return; el.dataset.done = '1';
+    var t = parseFloat(el.dataset.count), dec = parseInt(el.dataset.decimals||'0',10),
+        comma = el.dataset.comma === '1', pre = el.dataset.prefix || '';
+    if(reduce){ el.textContent = pre + fmt(t,dec,comma); return; }
+    var start = null;
+    function step(ts){
+      if(start === null) start = ts;
+      var p = Math.min((ts-start)/1400, 1), e = 1 - Math.pow(1-p,3);
+      el.textContent = pre + fmt(t*e, dec, comma);
+      if(p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  document.querySelectorAll('.hero [data-count]').forEach(function(el){ setTimeout(function(){ animateCount(el); }, 350); });
+
+  function reveal(sec){
+    sec.querySelectorAll('[data-w]').forEach(function(f){ f.style.width = f.dataset.w + '%'; });
+    animateCount(document.getElementById('big'));
+  }
+  var res = document.querySelector('.resultados');
+  if('IntersectionObserver' in window && !reduce){
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ reveal(res); io.disconnect(); } });
+    }, {threshold:.25});
+    io.observe(res);
+  } else reveal(res);
+})();
+</script>
+</body>
+</html>
