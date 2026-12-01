@@ -122,6 +122,7 @@ datos = ((raiz / "data/poligonos_utm.js").read_text() + plantas_js + modelo_js
          + "window.IMAGENES_INLINE = " + json.dumps(imgs) + ";\n")
 html = (html.replace("/*LEAFLET_CSS*/", css).replace("/*DATA*/", datos).replace("/*APP*/", (raiz / "src/app.js").read_text())
         .replace("/*RESULTADOS*/", (raiz / "src/resultados.js").read_text())
+        .replace("/*TECNOLOGIAS*/", (raiz / "src/tecnologias.js").read_text())
         .replace("/*PORTADA*/", (raiz / "src/portada.js").read_text()))
 (raiz / "artifact.html").write_text(html)
 doc = ('<!doctype html>\n<html lang="es">\n<head>\n<meta charset="utf-8">\n'

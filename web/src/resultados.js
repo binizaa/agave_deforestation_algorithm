@@ -526,7 +526,7 @@
   // =====================================================================
   // Vistas del área grande: Mapa, Compra, Mosaico, Comparación
   // =====================================================================
-  const VISTAS = { com: pintarCompra, mos: pintarMosaico, cmp: pintarComparacion };
+  const VISTAS = { com: pintarCompra, mos: pintarMosaico, cmp: pintarComparacion, tec: () => window.SIEMBRA_TECNOLOGIAS() };
   let vista = leer("vista", "mapa");
   if (vista !== "mapa" && !(vista in VISTAS)) vista = "mapa";
   function ponerVista(v) {
