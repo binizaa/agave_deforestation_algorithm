@@ -24,7 +24,7 @@
   const PASOS = [
     [null, "waving_hand", "¡Bienvenido!", "En un minuto te muestro cómo moverte por la plataforma. Puedes salir cuando quieras con Esc.", () => vista("mapa")],
     [".nav-links", "dashboard", "Elige qué ver", "Desde aquí cambias entre el mapa, el plan de compra, el mosaico de siembra, la comparación de métodos y las tecnologías."],
-    ["#mapa", "map", "El mapa", "Cada punto es una planta en su lugar real. Pruébalo: acércate o aléjate con estos botones (o con la rueda del mouse) y toca una planta para ver su ficha.", null, "zoom"],
+    ["#mapa", "map", "El mapa", `Cada punto es una planta en su lugar real. Pruébalo: acércate o aléjate con estos botones (${matchMedia("(pointer: coarse)").matches ? "o pellizcando la pantalla" : "o con la rueda del mouse"}) y toca una planta para ver su ficha.`, null, "zoom"],
     ["#modo", "hexagon", "Plantas o polígonos", "Dibuja cada planta con su silueta o como hexágonos de color pegados, para ver el acomodo de un vistazo."],
     [".busqueda .caja", "search", "Busca", "Escribe un número de polígono o el nombre de una especie para ir directo a ella."],
     [".acciones", "zoom_in", "Acércate o aléjate", "«Detalle 80 m» te lleva a ver planta por planta; «Todo el predio» muestra los 31 polígonos."],

@@ -450,6 +450,39 @@ body.sin-panel .panel { display: none; }
   .nav-cta { padding: 0 11px; } .nav-cta > span:not(.ms) { display: none; }
 }
 
+/* Teléfono: navbar tipo barra de pestañas, tablas desplazables con indicio y mosaico más grande */
+@media (max-width: 760px) {
+  .navbar { padding: 0 8px; gap: 4px; }
+  .nav-links { margin-left: 0; flex: 1; justify-content: space-between; gap: 0; overflow: visible; }
+  .nav-links [role="radio"] { flex: 1; flex-direction: column; justify-content: center; gap: 2px; padding: 0 2px; min-width: 0; }
+  .nav-links [role="radio"] .ms { font-size: 21px; }
+  .nav-txt { font-size: 0; }
+  .nav-txt::after { content: attr(data-corto); font: 500 10.5px/1.1 var(--f-ui); letter-spacing: -.01em; }
+  .nav-cta { width: 38px; height: 38px; padding: 0; justify-content: center; }
+  .cab-vista h1 { font-size: 22px; line-height: 28px; }
+  .tarjeta { padding: 14px 14px; border-radius: 14px; }
+  .envoltura-tabla { margin: 0 -14px; padding: 0;
+    background: linear-gradient(90deg, var(--panel) 30%, transparent) 0 0 / 32px 100% no-repeat local,
+                linear-gradient(270deg, var(--panel) 30%, transparent) 100% 0 / 32px 100% no-repeat local,
+                radial-gradient(farthest-side at 0 50%, rgb(0 0 0 / .16), transparent) 0 0 / 12px 100% no-repeat scroll,
+                radial-gradient(farthest-side at 100% 50%, rgb(0 0 0 / .16), transparent) 100% 0 / 12px 100% no-repeat scroll; }
+  .tabla-res { font-size: 12.5px; }
+  .tabla-res th, .tabla-res td { padding: 7px 6px; }
+  .tabla-res th:first-child, .tabla-res td:first-child { padding-left: 14px; }
+  .tabla-res th:last-child, .tabla-res td:last-child { padding-right: 14px; }
+  .tabla-res th:first-child, .tabla-res td:first-child { position: sticky; left: 0; z-index: 1; background: var(--panel); box-shadow: 1px 0 0 var(--line); }
+  .tabla-res th:first-child { z-index: 2; }
+  .tabla-res tbody tr[aria-selected="true"] td:first-child { background: var(--sel); }
+  .tabla-res td.esp-celda { min-width: 120px; }
+  .tarjeta:has(> .lienzo-mos) { overflow-x: auto; }
+  .lienzo-mos { min-width: 640px; }
+  .lienzo-mos canvas { touch-action: pan-x pan-y; }
+  .kpis-4 b { font-size: 19px; line-height: 24px; }
+  .metodo .cifra { font-size: 24px; line-height: 30px; }
+  .tec-lista { grid-template-columns: 1fr; }
+}
+@media (max-width: 380px) { .nav-logo { display: none; } }
+
 /* Guía animada: foco que se desliza entre elementos y tarjeta con pasos */
 #guia { position: fixed; inset: 0; z-index: 2500; }
 #guia[hidden] { display: none; }
@@ -530,11 +563,11 @@ body.sin-panel .panel { display: none; }
   <button class="ico-chip" id="ocultar-panel" type="button" aria-label="Ocultar el panel" title="Ocultar el panel"><span class="ms">left_panel_close</span></button>
   <div class="nav-marca"><span class="nav-logo" aria-hidden="true"><span class="ms">eco</span></span><span class="nav-nombre">Mapa de siembra</span></div>
   <nav class="nav-links" role="radiogroup" aria-label="Qué mostrar">
-    <button type="button" role="radio" data-v="mapa" aria-checked="true"><span class="ms">map</span>Mapa</button>
-    <button type="button" role="radio" data-v="com" aria-checked="false"><span class="ms">shopping_cart</span>Compra</button>
-    <button type="button" role="radio" data-v="mos" aria-checked="false"><span class="ms">hexagon</span>Mosaico</button>
-    <button type="button" role="radio" data-v="cmp" aria-checked="false"><span class="ms">compare_arrows</span>Comparación</button>
-    <button type="button" role="radio" data-v="tec" aria-checked="false"><span class="ms">memory</span>Tecnologías</button>
+    <button type="button" role="radio" data-v="mapa" aria-checked="true" aria-label="Mapa"><span class="ms">map</span><span class="nav-txt" data-corto="Mapa" aria-hidden="true">Mapa</span></button>
+    <button type="button" role="radio" data-v="com" aria-checked="false" aria-label="Compra"><span class="ms">shopping_cart</span><span class="nav-txt" data-corto="Compra" aria-hidden="true">Compra</span></button>
+    <button type="button" role="radio" data-v="mos" aria-checked="false" aria-label="Mosaico"><span class="ms">hexagon</span><span class="nav-txt" data-corto="Mosaico" aria-hidden="true">Mosaico</span></button>
+    <button type="button" role="radio" data-v="cmp" aria-checked="false" aria-label="Comparación"><span class="ms">compare_arrows</span><span class="nav-txt" data-corto="Comparar" aria-hidden="true">Comparación</span></button>
+    <button type="button" role="radio" data-v="tec" aria-checked="false" aria-label="Tecnologías"><span class="ms">memory</span><span class="nav-txt" data-corto="Técnica" aria-hidden="true">Tecnologías</span></button>
     <span class="nav-barra" aria-hidden="true"></span>
   </nav>
   <button type="button" class="nav-cta" id="guia-btn"><span class="ms">explore</span><span>Guía</span></button>
