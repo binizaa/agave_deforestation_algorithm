@@ -1,0 +1,18 @@
+{
+ "B_A": 12500,
+ "P_A": 658,
+ "B_B": 13200,
+ "P_B": 658,
+ "B_C": 13200,
+ "P_C": 600,
+ "DELTA": 0.05,
+ "ERR_REG": 0.05,
+ "SUPERV": "sobrev_2023",
+ "N_OPT": 10000,
+ "N_VAL": 20000,
+ "SEED": 2026,
+ "ESC_ACOMODO": "B",
+ "ITER_PLAN": 20000,
+ "ITER_SITIO": 1000,
+ "N_COMP": 2000
+}

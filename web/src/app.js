@@ -616,8 +616,10 @@
   }
   document.querySelectorAll("#modo button").forEach(b => b.addEventListener("click", () => ponerModo(b.dataset.m)));
 
+  const oyentesSeleccion = []; // resultados.js se entera de cada cambio de polígono
   function seleccionar(id, encuadrar = true) {
     seleccion = id;
+    for (const fn of oyentesSeleccion) fn(id);
     for (const [pid, { capa, et }] of capasPol) {
       const on = pid === id;
       capa.setStyle({ weight: on ? 3 : 1.4, color: on ? "#fff4dc" : "#2b2118" });
@@ -644,12 +646,15 @@
   }
 
   // Pestañas del panel
+  const oyentesPestana = [];
   function abrirPestana(id) {
     document.querySelectorAll('[role="tab"]').forEach(t => {
       const on = t.dataset.tab === id;
       t.setAttribute("aria-selected", on); t.tabIndex = on ? 0 : -1;
       document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+      if (on) t.scrollIntoView({ block: "nearest", inline: "nearest" });
     });
+    for (const fn of oyentesPestana) fn(id);
   }
   document.querySelectorAll('[role="tab"]').forEach(t => t.addEventListener("click", () => abrirPestana(t.dataset.tab)));
 
@@ -816,7 +821,10 @@
     const msg = $("#modelo-msg"); mostrarProblemas([]);
     $("#modelo-correr").disabled = true; msg.textContent = "Revisando datos y dependencias…"; msg.dataset.tipo = "";
     try {
-      const r = await fetch(API_MODELO, { method: "POST" }), res = await r.json();
+      // Parámetros del formulario de la pestaña Modelo (resultados.js); el servidor los valida
+      const parametros = window.SIEMBRA_PARAMETROS ? window.SIEMBRA_PARAMETROS() : {};
+      const r = await fetch(API_MODELO, { method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ parametros }) }), res = await r.json();
       if (!r.ok) {
         msg.textContent = res.error; msg.dataset.tipo = "error"; mostrarProblemas(res.problemas || []);
         $("#modelo-correr").disabled = false; return;
@@ -850,4 +858,14 @@
   $("#marco").nextElementSibling.textContent = P.fuente === "simulada" ? "marco de plantación" : "fuente de posiciones";
   pintarPoligonos(); pintarLeyenda();
   map.fire("zoomend");
+
+  // Lo que necesita resultados.js (pestañas Compra, Mosaico, Comparación y parámetros del modelo)
+  window.SIEMBRA = {
+    ESPECIES, POLIS, icono, fmt, abrirPestana,
+    seleccionar: (id) => seleccionar(id),
+    seleccion: () => seleccion,
+    invalidar: () => map.invalidateSize(),
+    alSeleccionar: (fn) => oyentesSeleccion.push(fn),
+    alAbrirPestana: (fn) => oyentesPestana.push(fn),
+  };
 })();
