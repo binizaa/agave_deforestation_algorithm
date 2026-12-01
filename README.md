@@ -21,6 +21,16 @@ Las ilustraciones de cada especie están en `web/img/` (extraídas del diseño d
 | `pros.png` | Prosopis laevigata |
 | `yucc.png` | Yucca filifera |
 
+### Resultados del modelo y parámetros
+
+Arriba del área grande hay un selector **Mapa · Compra · Mosaico · Comparación**. Las tres vistas de resultados ocupan el área del mapa, y el botón a la izquierda del selector oculta el panel lateral para tener todo el ancho:
+
+- **Compra**: plan por escenario (A/B/C), con plantas a sembrar, reposición, gasto frente al presupuesto y cobertura esperada. Hay una tabla ordenable de polígonos y el detalle por especie del polígono elegido. El plan se descarga en CSV.
+- **Mosaico**: la plantilla de 14 × 47 de cada polígono, coloreada por especie o por competencia local. Muestra la competencia total Z comparada con la esperada al azar y con la cota inferior.
+- **Comparación**: los cuatro métodos de plantación de la sección 7, con el faltante por especie y la curva de costo contra faltante.
+
+Los parámetros del modelo viven en `datos/parametros_modelo.json` (valor por omisión, rango y etiqueta). El notebook los lee de ahí. Con `web/servidor.py`, la pestaña **Modelo** los muestra como formulario: el servidor los valida y los pasa al notebook en `MODELO_PARAMS`. Al terminar, copia los resultados a `web/data/modelo/` y `build.py` los incrusta en `index.html`.
+
 ### Estructura
 
 ```
@@ -33,6 +43,8 @@ web/
   shp_a_js.py           convierte el shapefile a data/poligonos_utm.js (pyshp)
   src/app.html          maquetación y estilos
   src/app.js            mapa, proyección UTM, generación y dibujo de plantas
+  src/resultados.js     vistas Compra, Mosaico y Comparación (área grande) y formulario de parámetros
+  data/modelo/          resultados de la última corrida del notebook (los llena servidor.py)
   src/leaflet.css       estilos de Leaflet 1.9.4
   data/shapefile/       MapaCONAFOR.* y mapa_siembra.gpkg (datos de plantas)
   data/poligonos.geojson  polígonos en WGS 84

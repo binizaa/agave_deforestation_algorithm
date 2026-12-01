@@ -58,9 +58,70 @@ if archivo_plantas.exists():
     finally:
         conn.close()
 
-datos = ((raiz / "data/poligonos_utm.js").read_text() + plantas_js
+# ---------- Resultados del modelo (pestañas Compra, Mosaico y Comparación) ----------
+# Se leen de data/modelo/, que servidor.py llena tras cada corrida; el plan de compra cae al CSV de la raíz si falta.
+import csv
+MODELO_DIR = raiz / "data/modelo"
+ORDEN_ESPECIES = ("Agave lechuguilla", "Agave salmiana", "Agave scabra", "Agave striata", "Opuntia cantabrigiensis",
+                  "Opuntia engelmannii", "Opuntia robusta", "Opuntia streptacantha", "Prosopis laevigata", "Yucca filifera")
+INDICE_ESPECIE = {normalizar(n): i for i, n in enumerate(ORDEN_ESPECIES + ("vacío",))}
+
+def numero(v):
+    if v is None or v == "": return None
+    try: x = float(v)
+    except ValueError: return v
+    return int(x) if x.is_integer() and "." not in v and "e" not in v.lower() else (x if math.isfinite(x) else None)
+
+def leer_csv(nombre, respaldo=None):
+    ruta = MODELO_DIR / nombre
+    if not ruta.exists() and respaldo is not None and respaldo.exists(): ruta = respaldo
+    if not ruta.exists(): return None
+    with open(ruta, newline="", encoding="utf-8-sig") as f:
+        return [{k: numero(v) for k, v in fila.items()} for fila in csv.DictReader(f)]
+
+def indice_especie(nombre):
+    i = INDICE_ESPECIE.get(normalizar(str(nombre)).replace("vacio", "vacío"))
+    if i is None: raise ValueError(f"Especie desconocida en los resultados del modelo: {nombre}")
+    return i
+
+def plantilla(filas):
+    # Bloque de 14 × 47 como lista de índices de especie, en orden fila-columna (como `pos` en el notebook)
+    filas = sorted(filas, key=lambda r: (r["fila"], r["columna"]))
+    return [indice_especie(r["especie"]) for r in filas]
+
+modelo = {"esquema": json.loads((raiz.parent / "datos/parametros_modelo.json").read_text(encoding="utf-8"))}
+usados = MODELO_DIR / "parametros_usados.json"
+modelo["usados"] = json.loads(usados.read_text(encoding="utf-8")) if usados.exists() else None
+plan = leer_csv("plan_compra_equilibrado.csv", raiz.parent / "plan_compra_equilibrado.csv")
+modelo["plan"] = [[r["escenario"], r["presupuesto_ha"], r["puntos_malla_ha"], r["poligono"], r["area_ha"],
+                   indice_especie(r["especie"]), r["q_siembra"], r["q_reposicion"], r["costo"]] for r in plan] if plan else None
+falt = leer_csv("faltante_poligono.csv")
+modelo["faltante"] = [[r["escenario"], r["poligono"], indice_especie(r["especie"]), r["meta"], r["faltante_esperado"]]
+                      for r in falt] if falt else None
+modelo["resumen_especies"] = leer_csv("resumen_especies.csv")
+mapa = leer_csv("poligonos_datos_mapa.csv")
+modelo["datos_a_mapa"] = {r["pol_datos"]: r["pol_mapa"] for r in mapa} if mapa else None
+pl = leer_csv("plantillas_poligono.csv")
+if pl:
+    por_pol = {}
+    for r in pl: por_pol.setdefault(r["poligono"], []).append(r)
+    modelo["plantillas"] = {p: plantilla(f) for p, f in por_pol.items()}
+else: modelo["plantillas"] = None
+pp = leer_csv("plantilla_plan.csv")
+modelo["plantilla_plan"] = plantilla(pp) if pp else None
+modelo["resumen_plantillas"] = leer_csv("resumen_plantillas.csv")
+comp = leer_csv("competencia.csv")
+modelo["competencia"] = [[r[n] for n in ORDEN_ESPECIES] for r in sorted(comp, key=lambda r: indice_especie(r[""]))] if comp else None
+modelo["metodos"] = leer_csv("comparacion_metodos.csv")
+modelo["metodos_especie"] = leer_csv("comparacion_metodos_especie.csv")
+modelo["metodos_poligono"] = leer_csv("comparacion_metodos_poligono.csv")
+modelo["curva"] = leer_csv("costo_vs_faltante.csv")
+modelo_js = "window.MODELO = " + json.dumps(modelo, separators=(",", ":"), ensure_ascii=False) + ";\n"
+
+datos = ((raiz / "data/poligonos_utm.js").read_text() + plantas_js + modelo_js
          + "window.IMAGENES_INLINE = " + json.dumps(imgs) + ";\n")
-html = html.replace("/*LEAFLET_CSS*/", css).replace("/*DATA*/", datos).replace("/*APP*/", (raiz / "src/app.js").read_text())
+html = (html.replace("/*LEAFLET_CSS*/", css).replace("/*DATA*/", datos).replace("/*APP*/", (raiz / "src/app.js").read_text())
+        .replace("/*RESULTADOS*/", (raiz / "src/resultados.js").read_text()))
 (raiz / "artifact.html").write_text(html)
 doc = ('<!doctype html>\n<html lang="es">\n<head>\n<meta charset="utf-8">\n'
        '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'

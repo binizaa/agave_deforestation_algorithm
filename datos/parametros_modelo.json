@@ -1,0 +1,27 @@
+{
+  "descripcion": "Parámetros del modelo. El notebook toma de aquí los valores por omisión; la pestaña «Modelo» de la web los cambia en cada corrida (web/servidor.py los valida con min, max y opciones).",
+  "grupos": [
+    {"id": "presupuesto", "titulo": "Escenarios de presupuesto", "parametros": ["B_A", "P_A", "B_B", "P_B", "B_C", "P_C"]},
+    {"id": "compra", "titulo": "Compra", "parametros": ["DELTA", "ERR_REG", "SUPERV", "N_OPT", "N_VAL", "SEED"]},
+    {"id": "acomodo", "titulo": "Acomodo", "parametros": ["ESC_ACOMODO", "ITER_PLAN", "ITER_SITIO"]},
+    {"id": "comparacion", "titulo": "Comparación de métodos", "parametros": ["N_COMP"]}
+  ],
+  "parametros": {
+    "B_A":   {"valor": 12500, "tipo": "entero", "min": 1000, "max": 100000, "paso": 100, "etiqueta": "Presupuesto A", "unidad": "$/ha"},
+    "P_A":   {"valor": 658,   "tipo": "entero", "min": 100,  "max": 2000,   "paso": 1,   "etiqueta": "Puntos de malla A", "unidad": "plantas/ha"},
+    "B_B":   {"valor": 13200, "tipo": "entero", "min": 1000, "max": 100000, "paso": 100, "etiqueta": "Presupuesto B", "unidad": "$/ha"},
+    "P_B":   {"valor": 658,   "tipo": "entero", "min": 100,  "max": 2000,   "paso": 1,   "etiqueta": "Puntos de malla B", "unidad": "plantas/ha"},
+    "B_C":   {"valor": 13200, "tipo": "entero", "min": 1000, "max": 100000, "paso": 100, "etiqueta": "Presupuesto C", "unidad": "$/ha"},
+    "P_C":   {"valor": 600,   "tipo": "entero", "min": 100,  "max": 2000,   "paso": 1,   "etiqueta": "Puntos de malla C", "unidad": "plantas/ha"},
+    "DELTA": {"valor": 0.05,  "tipo": "real",   "min": 0,    "max": 0.5,    "paso": 0.01, "etiqueta": "Desviación por especie δ", "ayuda": "Restricción (5): cuánto puede apartarse cada especie de la meta del plan."},
+    "ERR_REG": {"valor": 0.05, "tipo": "real",  "min": 0,    "max": 0.5,    "paso": 0.01, "etiqueta": "Error de registro", "ayuda": "Fracción de las plantas existentes contadas que en realidad no están (modelo B)."},
+    "SUPERV": {"valor": "sobrev_2023", "tipo": "opcion", "opciones": ["sobrev_2022", "sobrev_2023"], "etiquetas": ["Monitoreo 2022", "Monitoreo 2023"], "etiqueta": "Supervivencia"},
+    "N_OPT": {"valor": 10000, "tipo": "entero", "min": 500,  "max": 50000,  "paso": 500, "etiqueta": "Escenarios para optimizar"},
+    "N_VAL": {"valor": 20000, "tipo": "entero", "min": 1000, "max": 100000, "paso": 1000, "etiqueta": "Escenarios para validar"},
+    "SEED":  {"valor": 2026,  "tipo": "entero", "min": 0,    "max": 2147483647, "paso": 1, "etiqueta": "Semilla"},
+    "ESC_ACOMODO": {"valor": "B", "tipo": "opcion", "opciones": ["A", "B", "C"], "etiqueta": "Escenario que se acomoda"},
+    "ITER_PLAN":  {"valor": 20000, "tipo": "entero", "min": 100, "max": 100000, "paso": 100, "etiqueta": "Iteraciones, plantilla del plan", "ayuda": "Por posición del bloque. 20,000 tarda unos 5 min."},
+    "ITER_SITIO": {"valor": 1000,  "tipo": "entero", "min": 10,  "max": 20000,  "paso": 10,  "etiqueta": "Iteraciones, plantilla por polígono", "ayuda": "Por posición del bloque. 1,000 tarda unos 15 s por polígono."},
+    "N_COMP": {"valor": 2000, "tipo": "entero", "min": 100, "max": 20000, "paso": 100, "etiqueta": "Escenarios de la comparación"}
+  }
+}
